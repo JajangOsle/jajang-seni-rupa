@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Jajang Seni Rupa — Petualangan &amp; Kuis Galeri Nusantara</title>
+  <meta name="description" content="Game web petualangan dan kuis interaktif mata pelajaran Seni Rupa yang responsif untuk laptop dan HP Android." />
+  <style>
+    :root {
+      --background: #fff8eb;
+      --card: #fffdf8;
+      --foreground: #301c16;
+      --muted-foreground: #6e5246;
+      --border: #e2c9a6;
+      --primary: #e11d48;
+      --primary-foreground: #ffffff;
+      --secondary: #f5e6cf;
+      --secondary-foreground: #301c16;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #231917;
+        --card: #2f221f;
+        --foreground: #fff5ea;
+        --muted-foreground: #d8bfb2;
+        --border: #594139;
+        --primary: #f43f5e;
+        --primary-foreground: #ffffff;
+        --secondary: #412f2a;
+        --secondary-foreground: #fff5ea;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid var(--border); }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.45; }
+    button { font-family: inherit; color: inherit; background: transparent; padding: 0; margin: 0; }
+    h1, h2, p { margin: 0; }
+
+    /* Standalone utility classes */
+    .hidden { display: none; }
+    #desktop-hint.hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .inset-x-0 { left: 0; right: 0; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    .w-full { width: 100%; }
+    .w-2 { width: 0.5rem; }
+    .w-4 { width: 1rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-11 { width: 2.75rem; }
+    .w-24 { width: 6rem; }
+    .w-\[162px\] { width: 162px; }
+    .h-full { height: 100%; }
+    .h-1 { height: 0.25rem; }
+    .h-2 { height: 0.5rem; }
+    .h-4 { height: 1rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-11 { height: 2.75rem; }
+    .h-24 { height: 6rem; }
+    .min-w-0 { min-width: 0; }
+    .min-h-\[40px\] { min-height: 40px; }
+    .min-h-\[42px\] { min-height: 42px; }
+    .min-h-\[46px\] { min-height: 46px; }
+    .min-h-\[48px\] { min-height: 48px; }
+    .min-h-\[52px\] { min-height: 52px; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-\[92vw\] { max-width: 92vw; }
+    .max-h-\[92dvh\] { max-height: 92dvh; }
+    .max-h-\[94dvh\] { max-height: 94dvh; }
+
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-x-3 { column-gap: 0.75rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .space-y-1 > :not(:first-child) { margin-top: 0.25rem; }
+    .space-y-2 > :not(:first-child) { margin-top: 0.5rem; }
+    .space-y-4 > :not(:first-child) { margin-top: 1rem; }
+    .space-y-5 > :not(:first-child) { margin-top: 1.25rem; }
+
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-5xl { font-size: 3rem; line-height: 1; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-snug { line-height: 1.375; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate, .text-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .overflow-hidden { overflow: hidden; }
+    .pointer-events-auto { pointer-events: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--border\)\] { background-color: var(--border); }
+    .bg-black\/15 { background-color: rgba(0, 0, 0, 0.15); }
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-white\/80 { border-color: rgba(255, 255, 255, 0.8); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .shadow-lg { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
+    .shadow-xl { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24); }
+    .opacity-40 { opacity: 0.4; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-85 { opacity: 0.85; }
+    .opacity-90 { opacity: 0.9; }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.2s ease; }
+    .duration-200 { transition-duration: 200ms; }
+    .hover\:brightness-95:hover { filter: brightness(0.95); }
+    .disabled\:opacity-45:disabled { opacity: 0.45; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:inline { display: inline; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:flex { display: flex; }
+    }
+  </style>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--background);
+      color: var(--foreground);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #game-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .hud-pill {
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
+      color: var(--foreground);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .overlay-backdrop {
+      background: rgba(20, 24, 22, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-soft {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, background 0.12s ease;
+      cursor: pointer;
+    }
+
+    .btn-soft:hover {
+      filter: brightness(0.96);
+    }
+
+    .btn-soft:active {
+      transform: scale(0.97);
+    }
+
+    .quiz-option {
+      background: var(--background);
+      color: var(--foreground);
+      border: 1.5px solid var(--border);
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      text-align: left;
+      min-height: 48px;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .quiz-option:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .quiz-option.is-correct {
+      background: rgba(22, 163, 74, 0.16);
+      border-color: #16a34a;
+      color: var(--foreground);
+    }
+
+    .quiz-option.is-wrong {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: #dc2626;
+      color: var(--foreground);
+    }
+
+    .quiz-option.is-eliminated {
+      opacity: 0.35;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .dpad-btn {
+      touch-action: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--card) 82%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--border) 90%, transparent);
+      color: var(--foreground);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.08s ease;
+    }
+
+    .dpad-btn.active,
+    .dpad-btn:active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      transform: scale(0.93);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.22s ease-out both;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.32s ease;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-float {
+      animation: floatSoft 2.2s ease-in-out infinite;
+    }
+
+    .scroll-clean {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .safe-top {
+      top: max(10px, env(safe-area-inset-top));
+    }
+
+    .safe-bottom {
+      bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    .safe-left {
+      left: max(12px, env(safe-area-inset-left));
+    }
+
+    .safe-right {
+      right: max(12px, env(safe-area-inset-right));
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Dunia petualangan Jajang Seni Rupa"></canvas>
+
+    <!-- HUD (shown during play) -->
+    <header id="hud" class="hidden pointer-events-none fixed inset-x-0 safe-top px-3 flex items-start justify-between gap-2 z-20">
+      <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+        <div class="hud-pill rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
+          <span id="hud-hearts" class="tracking-tight" aria-label="Nyawa"></span>
+        </div>
+        <div class="hud-pill rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-semibold tabular-nums">
+          <span aria-hidden="true">💎</span>
+          <span id="hud-crystals">0/4</span>
+        </div>
+        <div class="hud-pill rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-semibold tabular-nums" title="Kuas Petunjuk (50/50 saat kuis)">
+          <span aria-hidden="true">🖌️</span>
+          <span id="hud-brushes">0</span>
+        </div>
+        <div class="hud-pill rounded-full px-3 py-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-semibold tabular-nums">
+          <span aria-hidden="true">⭐</span>
+          <span id="hud-score">0</span>
+        </div>
+      </div>
+
+      <div class="pointer-events-auto flex items-center gap-1.5 shrink-0">
+        <button id="btn-dpad-toggle" type="button" class="hud-pill rounded-full px-2.5 py-1.5 text-xs font-semibold cursor-pointer hover:brightness-95" title="Tampilkan atau sembunyikan D-Pad sentuh">
+          <span id="dpad-toggle-label">D-Pad</span>
+        </button>
+        <button id="btn-mute" type="button" class="hud-pill rounded-full w-9 h-9 flex items-center justify-center text-sm cursor-pointer hover:brightness-95" aria-label="Suara">
+          <span id="mute-icon">🔊</span>
+        </button>
+        <button id="btn-menu" type="button" class="hud-pill rounded-full w-9 h-9 flex items-center justify-center text-sm cursor-pointer hover:brightness-95" aria-label="Menu jeda" title="Menu">
+          <span>☰</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Objective banner (subtle, compact) -->
+    <div id="objective-bar" class="hidden pointer-events-none fixed left-1/2 -translate-x-1/2 z-10 px-3" style="top: max(56px, calc(env(safe-area-inset-top) + 48px));">
+      <div class="hud-pill rounded-full px-3.5 py-1 text-xs font-medium flex items-center gap-2 whitespace-nowrap max-w-[92vw] overflow-hidden text-ellipsis">
+        <span id="objective-dot" class="inline-block w-2 h-2 rounded-full shrink-0" style="background: #d97706;"></span>
+        <span id="objective-text" class="truncate">Jelajahi taman &amp; temui 4 Penjaga Seni Rupa</span>
+      </div>
+    </div>
+
+    <!-- Floating toast notification -->
+    <div id="toast" class="hidden pointer-events-none fixed left-1/2 -translate-x-1/2 z-30 px-4" style="top: max(92px, calc(env(safe-area-inset-top) + 84px));">
+      <div id="toast-inner" class="hud-pill rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold animate-pop whitespace-nowrap"></div>
+    </div>
+
+    <!-- Interact Action Button (when near Guardian or Grand Canvas) -->
+    <div id="interact-wrap" class="hidden fixed left-1/2 -translate-x-1/2 safe-bottom z-20 flex flex-col items-center gap-1.5">
+      <button id="btn-interact" type="button" class="btn-primary animate-float rounded-full px-5 py-3 text-sm font-bold shadow-xl flex items-center gap-2 min-h-[48px] whitespace-nowrap">
+        <span id="interact-icon">💬</span>
+        <span id="interact-label">Mulai Kuis</span>
+        <span class="hidden sm:inline text-xs opacity-80 font-mono bg-black/15 px-1.5 py-0.5 rounded">Spasi</span>
+      </button>
+    </div>
+
+    <!-- Touch D-Pad (auto-shown on touch / narrow screens, toggleable) -->
+    <div id="touch-dpad" class="hidden fixed safe-bottom safe-left z-20 select-none" aria-label="Tombol arah">
+      <div class="grid grid-cols-3 gap-1.5 w-[162px]">
+        <div></div>
+        <button type="button" class="dpad-btn" data-dir="up" aria-label="Atas">▲</button>
+        <div></div>
+        <button type="button" class="dpad-btn" data-dir="left" aria-label="Kiri">◀</button>
+        <div class="flex items-center justify-center">
+          <div class="w-4 h-4 rounded-full opacity-40" style="background: var(--foreground);"></div>
+        </div>
+        <button type="button" class="dpad-btn" data-dir="right" aria-label="Kanan">▶</button>
+        <div></div>
+        <button type="button" class="dpad-btn" data-dir="down" aria-label="Bawah">▼</button>
+        <div></div>
+      </div>
+    </div>
+
+    <!-- Subtle hint chip for laptop bottom-right -->
+    <div id="desktop-hint" class="hidden md:flex pointer-events-none fixed safe-bottom safe-right z-10 hud-pill rounded-full px-3 py-1.5 text-xs text-[var(--muted-foreground)] items-center gap-2">
+      <span>WASD / Panah / Klik jalan</span>
+      <span>•</span>
+      <span>Spasi bicara</span>
+    </div>
+
+    <!-- TITLE SCREEN -->
+    <section id="title-screen" class="fixed inset-0 z-40 flex items-center justify-center p-4 overlay-backdrop">
+      <div class="panel-card animate-pop w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-5 text-center max-h-[94dvh] scroll-clean">
+        <div class="space-y-2">
+          <div class="mx-auto w-24 h-24 rounded-full flex items-center justify-center shadow-lg border-2 border-white/80 overflow-hidden" style="background: linear-gradient(160deg, #fef3c7 0%, #fbcfe8 55%, #bae6fd 100%);">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none" aria-label="Maskot anime chibi Jajang Seni Rupa">
+              <!-- Back hair -->
+              <ellipse cx="44" cy="46" rx="26" ry="24" fill="#4a2c24" stroke="#301c16" stroke-width="2.6"/>
+              <!-- Tiny shoulders + blue overalls -->
+              <path d="M27 78 C27 65 34 61 44 61 C54 61 61 65 61 78 Z" fill="#3b82f6" stroke="#301c16" stroke-width="2.6"/>
+              <path d="M35 61 Q44 68 53 61 L55 78 H33 Z" fill="#1d4ed8" opacity="0.22"/>
+              <!-- Warm yellow chibi scarf -->
+              <path d="M29 60 Q44 69 59 60 Q57 67 44 69 Q31 67 29 60 Z" fill="#fbbf24" stroke="#301c16" stroke-width="2.3"/>
+              <path d="M51 64 L59 73 L53 76 L47 66 Z" fill="#f59e0b" stroke="#301c16" stroke-width="2"/>
+              <!-- Chibi paintbrush held happily -->
+              <path d="M62 72 L75 43" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M72 46 L77 35 C80 34 82 37 80 41 L75 47 Z" fill="#f43f5e" stroke="#301c16" stroke-width="1.8"/>
+              <circle cx="78" cy="36" r="2" fill="#fde047"/>
+              <!-- Oversized round chibi face -->
+              <ellipse cx="44" cy="46" rx="22" ry="19.5" fill="#ffe6cf" stroke="#301c16" stroke-width="2.6"/>
+              <!-- Rosy anime blush -->
+              <ellipse cx="29" cy="51" rx="5.2" ry="2.8" fill="#fb7185" opacity="0.55"/>
+              <ellipse cx="59" cy="51" rx="5.2" ry="2.8" fill="#fb7185" opacity="0.55"/>
+              <!-- Big sparkly anime eyes (left) -->
+              <ellipse cx="34.5" cy="46" rx="5.2" ry="6.2" fill="#301c16"/>
+              <ellipse cx="34.5" cy="47.2" rx="4" ry="4.4" fill="#38bdf8"/>
+              <ellipse cx="34.5" cy="45.8" rx="3.2" ry="3.2" fill="#1e3a8a"/>
+              <circle cx="32.8" cy="43.4" r="2.2" fill="#fff"/>
+              <circle cx="36.3" cy="48.8" r="1.1" fill="#fff"/>
+              <!-- Big sparkly anime eyes (right) -->
+              <ellipse cx="53.5" cy="46" rx="5.2" ry="6.2" fill="#301c16"/>
+              <ellipse cx="53.5" cy="47.2" rx="4" ry="4.4" fill="#38bdf8"/>
+              <ellipse cx="53.5" cy="45.8" rx="3.2" ry="3.2" fill="#1e3a8a"/>
+              <circle cx="51.8" cy="43.4" r="2.2" fill="#fff"/>
+              <circle cx="55.3" cy="48.8" r="1.1" fill="#fff"/>
+              <!-- Cute chibi smile -->
+              <path d="M40.2 53.5 Q44 57.5 47.8 53.5" fill="none" stroke="#301c16" stroke-width="2.1" stroke-linecap="round"/>
+              <!-- Fluffy layered bangs -->
+              <path d="M21 43 C20 26 33 21 44 21 C55 21 68 26 67 43 C63 36 58 34 55 39 C52 33 47 32 44 40 C41 32 36 33 33 39 C29 34 25 36 21 43 Z" fill="#5c362c" stroke="#301c16" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Glossy anime hair halo highlight -->
+              <path d="M29 31 Q37 26 44 28 Q52 26 58 31" fill="none" stroke="#a67c68" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+              <!-- Tilted red chibi artist beret -->
+              <ellipse cx="42" cy="21" rx="22" ry="9.5" transform="rotate(-10 42 21)" fill="#f43f5e" stroke="#301c16" stroke-width="2.6"/>
+              <ellipse cx="38" cy="18" rx="9" ry="3" transform="rotate(-10 38 18)" fill="#fda4af" opacity="0.65"/>
+              <path d="M42 12 C42 8 46 8 46 12" stroke="#301c16" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Tiny sparkling star beside beret -->
+              <path d="M16 25 L17.5 29 L21.5 30.5 L17.5 32 L16 36 L14.5 32 L10.5 30.5 L14.5 29 Z" fill="#facc15" stroke="#301c16" stroke-width="1"/>
+            </svg>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--foreground)]">Jajang Seni Rupa</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Petualangan taman galeri &amp; kuis interaktif mata pelajaran <strong>Seni Rupa</strong> untuk laptop dan HP Android.
+          </p>
+        </div>
+
+        <div class="text-left space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] px-1">Pilih Mode Bermain</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="mode-santai" type="button" class="rounded-xl p-3 border-2 text-left transition cursor-pointer" style="border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--background));">
+              <div class="text-sm font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                <span>🎨</span><span>Santai</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Tanpa timer • 4 nyawa</div>
+            </button>
+            <button id="mode-cepat" type="button" class="rounded-xl p-3 border-2 text-left transition cursor-pointer" style="border-color: var(--border); background: var(--background);">
+              <div class="text-sm font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                <span>⚡</span><span>Tantangan</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">20 dtk/soal • 3 nyawa</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="rounded-xl p-2 border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-[var(--foreground)]">4 Zona</div>
+            <div class="text-[var(--muted-foreground)]">Warna–Batik</div>
+          </div>
+          <div class="rounded-xl p-2 border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-[var(--foreground)]">12 Kuis</div>
+            <div class="text-[var(--muted-foreground)]">Bergambar</div>
+          </div>
+          <div class="rounded-xl p-2 border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-bold text-[var(--foreground)]">Rekor</div>
+            <div id="title-best" class="text-[var(--muted-foreground)] tabular-nums">0 poin</div>
+          </div>
+        </div>
+
+        <button id="btn-start" type="button" class="btn-primary w-full rounded-xl py-3.5 text-base font-bold shadow-lg min-h-[52px]">
+          Mulai Petualangan
+        </button>
+
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span>📱 Ketuk layar / D-Pad</span>
+          <span>💻 WASD / Panah</span>
+          <span>🖌️ Kumpulkan Kuas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ MODAL -->
+    <section id="quiz-screen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overlay-backdrop">
+      <div id="quiz-card" class="panel-card animate-pop w-full max-w-lg rounded-2xl overflow-hidden max-h-[94dvh] flex flex-col">
+        <!-- Header strip -->
+        <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0" style="background: color-mix(in srgb, var(--background) 60%, var(--card));">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="quiz-npc-badge" class="w-11 h-11 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 shadow-sm"></span>
+            <div class="min-w-0">
+              <div id="quiz-zone-title" class="text-sm font-bold truncate text-[var(--foreground)]">Lembah Warna</div>
+              <div id="quiz-progress-label" class="text-xs text-[var(--muted-foreground)]">Soal 1 dari 3 • Master Pelangi</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="quiz-timer" class="hidden text-xs font-mono font-bold tabular-nums px-2 py-1 rounded-full border border-[var(--border)]">20s</span>
+            <button id="btn-quiz-close" type="button" class="btn-soft rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold" title="Tutup sementara">✕</button>
+          </div>
+        </div>
+
+        <!-- Timer progress bar (only in Tantangan mode) -->
+        <div id="quiz-timer-track" class="hidden h-1 w-full bg-[var(--border)] shrink-0">
+          <div id="quiz-timer-bar" class="h-full transition-all duration-200" style="width: 100%; background: #f59e0b;"></div>
+        </div>
+
+        <!-- Body -->
+        <div class="p-4 sm:p-5 space-y-4 scroll-clean">
+          <div id="quiz-visual" class="hidden rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex items-center justify-center"></div>
+
+          <p id="quiz-question" class="text-sm sm:text-base font-bold leading-snug text-[var(--foreground)]"></p>
+
+          <div id="quiz-options" class="grid grid-cols-1 gap-2"></div>
+
+          <!-- Explanation box after answering -->
+          <div id="quiz-feedback" class="hidden rounded-xl p-3 border text-xs sm:text-sm leading-relaxed space-y-1">
+            <div id="quiz-feedback-title" class="font-bold"></div>
+            <div id="quiz-feedback-body" class="text-[var(--foreground)] opacity-90"></div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="px-4 py-3 border-t border-[var(--border)] flex items-center justify-between gap-2 shrink-0" style="background: color-mix(in srgb, var(--background) 55%, var(--card));">
+          <button id="btn-hint" type="button" class="btn-soft rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 min-h-[40px] disabled:opacity-45 disabled:cursor-not-allowed">
+            <span>🖌️</span>
+            <span id="hint-label">Petunjuk (0)</span>
+          </button>
+          <button id="btn-next-q" type="button" class="hidden btn-primary rounded-xl px-5 py-2.5 text-sm font-bold min-h-[42px]">
+            Lanjut →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE / MENU MODAL -->
+    <section id="pause-screen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overlay-backdrop">
+      <div class="panel-card animate-pop w-full max-w-sm rounded-2xl p-5 space-y-4 text-center">
+        <h2 class="text-xl font-extrabold text-[var(--foreground)]">Jeda Petualangan</h2>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">Kristal Seni</div>
+            <div id="pause-crystals" class="text-base font-bold tabular-nums text-[var(--foreground)]">0/4</div>
+          </div>
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">Skor Saat Ini</div>
+            <div id="pause-score" class="text-base font-bold tabular-nums text-[var(--foreground)]">0</div>
+          </div>
+        </div>
+        <div class="text-xs text-left rounded-xl p-3 border border-[var(--border)] bg-[var(--background)] space-y-1 text-[var(--muted-foreground)]">
+          <div><strong class="text-[var(--foreground)]">HP Android:</strong> Ketuk layar untuk berjalan atau pakai D-Pad kiri bawah.</div>
+          <div><strong class="text-[var(--foreground)]">Laptop:</strong> Tombol WASD / Panah, tekan Spasi saat dekat penjaga.</div>
+        </div>
+        <div class="space-y-2">
+          <button id="btn-resume" type="button" class="btn-primary w-full rounded-xl py-3 text-sm font-bold min-h-[46px]">Lanjutkan Bermain</button>
+          <button id="btn-restart-pause" type="button" class="btn-soft w-full rounded-xl py-3 text-sm font-semibold min-h-[46px]">Mulai Ulang</button>
+          <button id="btn-back-title" type="button" class="btn-soft w-full rounded-xl py-2.5 text-xs font-semibold min-h-[40px]">Kembali ke Judul</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTORY / GAME OVER MODAL -->
+    <section id="end-screen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overlay-backdrop">
+      <div class="panel-card animate-pop w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-4 text-center max-h-[92dvh] scroll-clean">
+        <div id="end-emoji" class="text-5xl">🏆</div>
+        <div class="space-y-1">
+          <h2 id="end-title" class="text-2xl font-extrabold text-[var(--foreground)]">Pameran Agung Terbuka!</h2>
+          <p id="end-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">Skor</div>
+            <div id="end-score" class="text-base font-extrabold tabular-nums text-[var(--foreground)]">0</div>
+          </div>
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">Benar</div>
+            <div id="end-accuracy" class="text-base font-extrabold tabular-nums text-[var(--foreground)]">0/12</div>
+          </div>
+          <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">Rekor</div>
+            <div id="end-best" class="text-base font-extrabold tabular-nums text-[var(--foreground)]">0</div>
+          </div>
+        </div>
+
+        <div id="review-section" class="hidden text-left space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Ringkasan Materi untuk Diingat</div>
+          <div id="review-list" class="space-y-2"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button id="btn-end-review" type="button" class="hidden btn-soft flex-1 rounded-xl py-3 text-sm font-semibold min-h-[46px]">
+            Lihat Catatan
+          </button>
+          <button id="btn-play-again" type="button" class="btn-primary flex-1 rounded-xl py-3 text-sm font-bold min-h-[46px]">
+            Main Lagi
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. AUDIO SYNTH (Web Audio API — zero external dependencies)
+      // ============================================================
+      const AudioFX = {
+        ctx: null,
+        muted: false,
+        init() {
+          if (this.ctx) return;
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          } catch (_) {}
+        },
+        unlock() {
+          this.init();
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        tone(freq, dur, type = 'sine', vol = 0.08, delay = 0, slideTo = null) {
+          if (this.muted || !this.ctx) return;
+          try {
+            const now = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + dur + 0.02);
+          } catch (_) {}
+        },
+        pickup() {
+          this.tone(587.3, 0.14, 'triangle', 0.09, 0);
+          this.tone(880, 0.18, 'triangle', 0.08, 0.07);
+        },
+        correct() {
+          this.tone(523.25, 0.16, 'triangle', 0.1, 0);
+          this.tone(659.25, 0.16, 'triangle', 0.09, 0.08);
+          this.tone(783.99, 0.24, 'triangle', 0.09, 0.16);
+        },
+        wrong() {
+          this.tone(240, 0.16, 'sawtooth', 0.05, 0, 185);
+          this.tone(185, 0.22, 'sawtooth', 0.05, 0.12, 140);
+        },
+        zoneClear() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            this.tone(f, 0.26, 'triangle', 0.09, i * 0.09);
+          });
+        },
+        victory() {
+          const notes = [523.25, 659.25, 783.99, 659.25, 1046.5];
+          const delays = [0, 0.11, 0.22, 0.34, 0.48];
+          notes.forEach((f, i) => this.tone(f, i === 4 ? 0.55 : 0.2, 'triangle', 0.11, delays[i]));
+        },
+        click() {
+          this.tone(440, 0.05, 'sine', 0.05, 0, 520);
+        }
+      };
+
+      // ============================================================
+      // 2. VISUAL SVGs & CURATED SENI RUPA QUESTION BANK
+      // ============================================================
+      const VISUALS = {
+        primary: `
+          <svg width="240" height="72" viewBox="0 0 240 72" aria-label="Tiga warna primer">
+            <circle cx="52" cy="36" r="22" fill="#e11d48" stroke="#fff" stroke-width="2.5"/>
+            <text x="52" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">?</text>
+            <circle cx="120" cy="36" r="22" fill="#eab308" stroke="#fff" stroke-width="2.5"/>
+            <text x="120" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#422006">?</text>
+            <circle cx="188" cy="36" r="22" fill="#2563eb" stroke="#fff" stroke-width="2.5"/>
+            <text x="188" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">?</text>
+          </svg>`,
+        mixBlueYellow: `
+          <svg width="260" height="74" viewBox="0 0 260 74" aria-label="Campuran biru dan kuning">
+            <circle cx="48" cy="37" r="22" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+            <text x="48" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Biru</text>
+            <text x="86" y="43" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">+</text>
+            <circle cx="124" cy="37" r="22" fill="#facc15" stroke="#fff" stroke-width="2"/>
+            <text x="124" y="41" text-anchor="middle" font-size="9" font-weight="700" fill="#422006">Kuning</text>
+            <text x="164" y="43" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">=</text>
+            <circle cx="206" cy="37" r="22" fill="#d1d5db" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="206" y="43" text-anchor="middle" font-size="20" font-weight="800" fill="#374151">?</text>
+          </svg>`,
+        warmStrip: `
+          <svg width="250" height="62" viewBox="0 0 250 62" aria-label="Kelompok warna panas">
+            <defs>
+              <linearGradient id="warmG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#dc2626"/>
+                <stop offset="50%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#facc15"/>
+              </linearGradient>
+            </defs>
+            <rect x="18" y="12" width="214" height="36" rx="18" fill="url(#warmG)" stroke="#fff" stroke-width="2"/>
+            <circle cx="52" cy="30" r="5" fill="#fff" fill-opacity="0.5"/>
+            <circle cx="125" cy="30" r="5" fill="#fff" fill-opacity="0.5"/>
+            <circle cx="198" cy="30" r="5" fill="#fff" fill-opacity="0.5"/>
+          </svg>`,
+        complementary: `
+          <svg width="160" height="92" viewBox="0 0 160 92" aria-label="Warna berhadapan di roda warna">
+            <circle cx="80" cy="46" r="36" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M80 10 A36 36 0 0 1 112 28 L80 46 Z" fill="#ef4444"/>
+            <path d="M112 28 A36 36 0 0 1 112 64 L80 46 Z" fill="#f97316" opacity="0.35"/>
+            <path d="M112 64 A36 36 0 0 1 80 82 L80 46 Z" fill="#eab308" opacity="0.35"/>
+            <path d="M80 82 A36 36 0 0 1 48 64 L80 46 Z" fill="#16a34a"/>
+            <path d="M48 64 A36 36 0 0 1 48 28 L80 46 Z" fill="#3b82f6" opacity="0.35"/>
+            <path d="M48 28 A36 36 0 0 1 80 10 L80 46 Z" fill="#8b5cf6" opacity="0.35"/>
+            <line x1="96" y1="22" x2="64" y2="70" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/>
+            <circle cx="80" cy="46" r="9" fill="#fff"/>
+          </svg>`,
+        dotToForm: `
+          <svg width="260" height="66" viewBox="0 0 260 66" aria-label="Dari titik menjadi garis dan bidang">
+            <circle cx="38" cy="33" r="6" fill="#e11d48"/>
+            <text x="72" y="37" text-anchor="middle" font-size="16" fill="currentColor">→</text>
+            <line x1="96" y1="33" x2="148" y2="33" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+            <text x="174" y="37" text-anchor="middle" font-size="16" fill="currentColor">→</text>
+            <rect x="196" y="13" width="42" height="40" rx="6" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="3"/>
+          </svg>`,
+        zigzag: `
+          <svg width="250" height="64" viewBox="0 0 250 64" aria-label="Pola garis patah tajam">
+            <polyline points="20,48 52,16 84,48 116,16 148,48 180,16 212,48 232,28" fill="none" stroke="#ea580c" stroke-width="5" stroke-linejoin="miter" stroke-linecap="round"/>
+          </svg>`,
+        texture: `
+          <svg width="230" height="72" viewBox="0 0 230 72" aria-label="Perbandingan permukaan halus dan kasar">
+            <rect x="24" y="10" width="76" height="52" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <text x="62" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Halus</text>
+            <rect x="130" y="10" width="76" height="52" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <g fill="#b45309" opacity="0.65">
+              <circle cx="144" cy="22" r="2.2"/><circle cx="158" cy="20" r="1.8"/><circle cx="176" cy="24" r="2.4"/><circle cx="192" cy="19" r="1.6"/>
+              <circle cx="150" cy="36" r="2"/><circle cx="168" cy="35" r="2.6"/><circle cx="185" cy="38" r="2"/>
+              <circle cx="142" cy="50" r="2.2"/><circle cx="160" cy="49" r="1.8"/><circle cx="179" cy="52" r="2.3"/><circle cx="195" cy="47" r="2"/>
+            </g>
+            <text x="168" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Kasar</text>
+          </svg>`,
+        shading: `
+          <svg width="160" height="90" viewBox="0 0 160 90" aria-label="Bola dengan efek cahaya dan bayangan">
+            <defs>
+              <radialGradient id="ballG" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fff7ed"/>
+                <stop offset="45%" stop-color="#fb923c"/>
+                <stop offset="100%" stop-color="#7c2d12"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="94" cy="76" rx="36" ry="8" fill="#000" opacity="0.22"/>
+            <circle cx="76" cy="44" r="32" fill="url(#ballG)"/>
+          </svg>`,
+        arsir: `
+          <svg width="180" height="80" viewBox="0 0 180 80" aria-label="Contoh teknik garis silang">
+            <rect x="44" y="10" width="92" height="60" rx="8" fill="#fffbeb" stroke="#78350f" stroke-width="2"/>
+            <g stroke="#78350f" stroke-width="1.6" opacity="0.75">
+              <line x1="50" y1="64" x2="96" y2="16"/>
+              <line x1="60" y1="64" x2="108" y2="16"/>
+              <line x1="70" y1="64" x2="120" y2="16"/>
+              <line x1="80" y1="64" x2="130" y2="16"/>
+              <line x1="92" y1="64" x2="130" y2="26"/>
+              <line x1="52" y1="22" x2="98" y2="66" opacity="0.5"/>
+              <line x1="66" y1="16" x2="114" y2="66" opacity="0.65"/>
+              <line x1="82" y1="16" x2="130" y2="64" opacity="0.8"/>
+            </g>
+          </svg>`,
+        pointilis: `
+          <svg width="160" height="86" viewBox="0 0 160 86" aria-label="Susunan titik warna membentuk buah">
+            <g>
+              <circle cx="80" cy="46" r="24" fill="#fee2e2" opacity="0.45"/>
+              <circle cx="70" cy="36" r="4" fill="#ef4444"/><circle cx="80" cy="32" r="4" fill="#dc2626"/><circle cx="91" cy="37" r="3.8" fill="#f97316"/>
+              <circle cx="63" cy="47" r="4" fill="#dc2626"/><circle cx="74" cy="46" r="4.2" fill="#f87171"/><circle cx="85" cy="44" r="4" fill="#ef4444"/>
+              <circle cx="96" cy="48" r="3.8" fill="#b91c1c"/><circle cx="68" cy="58" r="4" fill="#991b1b"/><circle cx="79" cy="56" r="4.2" fill="#dc2626"/>
+              <circle cx="90" cy="58" r="4" fill="#b91c1c"/><circle cx="79" cy="65" r="3.5" fill="#7f1d1d"/><circle cx="74" cy="38" r="2.2" fill="#fde047"/>
+              <circle cx="84" cy="20" r="3" fill="#16a34a"/><circle cx="90" cy="18" r="3" fill="#15803d"/><circle cx="95" cy="21" r="2.5" fill="#22c55e"/>
+            </g>
+          </svg>`,
+        cube3d: `
+          <svg width="160" height="92" viewBox="0 0 160 92" aria-label="Kubus tiga dimensi">
+            <polygon points="80,14 122,34 80,54 38,34" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+            <polygon points="38,34 80,54 80,82 38,62" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+            <polygon points="122,34 80,54 80,82 122,62" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+          </svg>`,
+        aquarel: `
+          <svg width="240" height="72" viewBox="0 0 240 72" aria-label="Perbandingan sapuan cat tipis dan tebal">
+            <rect x="20" y="16" width="84" height="40" rx="12" fill="#38bdf8" fill-opacity="0.32" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="62" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Aquarel</text>
+            <rect x="136" y="16" width="84" height="40" rx="12" fill="#0284c7" stroke="#075985" stroke-width="2"/>
+            <text x="178" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Plakat</text>
+          </svg>`,
+        symmetry: `
+          <svg width="200" height="82" viewBox="0 0 200 82" aria-label="Pola seimbang kiri dan kanan">
+            <line x1="100" y1="8" x2="100" y2="74" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="64" cy="42" r="20" fill="#f59e0b" fill-opacity="0.85"/>
+            <circle cx="38" cy="42" r="9" fill="#0d9488"/>
+            <circle cx="136" cy="42" r="20" fill="#f59e0b" fill-opacity="0.85"/>
+            <circle cx="162" cy="42" r="9" fill="#0d9488"/>
+          </svg>`,
+        canting: `
+          <svg width="200" height="74" viewBox="0 0 200 74" aria-label="Alat batik tulis dan motif titik">
+            <line x1="38" y1="54" x2="112" y2="30" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M110 22 C110 14, 134 14, 134 26 C134 38, 120 40, 112 36 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+            <path d="M134 26 L150 30" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="156" cy="36" r="3" fill="#451a03"/>
+            <circle cx="156" cy="46" r="2.5" fill="#451a03" opacity="0.6"/>
+            <circle cx="156" cy="56" r="2" fill="#451a03" opacity="0.4"/>
+          </svg>`,
+        rhythm: `
+          <svg width="250" height="66" viewBox="0 0 250 66" aria-label="Pengulangan pola yang teratur">
+            <g fill="none" stroke="#0d9488" stroke-width="3">
+              <circle cx="34" cy="33" r="18"/><circle cx="34" cy="33" r="8" fill="#0d9488" fill-opacity="0.25"/>
+              <circle cx="79" cy="33" r="18"/><circle cx="79" cy="33" r="8" fill="#0d9488" fill-opacity="0.25"/>
+              <circle cx="124" cy="33" r="18"/><circle cx="124" cy="33" r="8" fill="#0d9488" fill-opacity="0.25"/>
+              <circle cx="169" cy="33" r="18"/><circle cx="169" cy="33" r="8" fill="#0d9488" fill-opacity="0.25"/>
+              <circle cx="214" cy="33" r="18"/><circle cx="214" cy="33" r="8" fill="#0d9488" fill-opacity="0.25"/>
+            </g>
+          </svg>`,
+        vase: `
+          <svg width="160" height="84" viewBox="0 0 160 84" aria-label="Guci keramik bernilai seni dan pakai">
+            <path d="M68 14 H92 L88 26 C106 34 110 56 96 74 H64 C50 56 54 34 72 26 Z" fill="#c2410c" stroke="#7c2d12" stroke-width="2"/>
+            <path d="M60 44 Q80 34 100 44" fill="none" stroke="#fde68a" stroke-width="3"/>
+            <path d="M58 56 Q80 48 102 56" fill="none" stroke="#fde68a" stroke-width="2"/>
+          </svg>`
+      };
+
+      const QUESTION_BANK = {
+        warna: [
+          {
+            q: 'Warna primer (warna pokok) yang tidak dapat dibuat dari campuran warna lain adalah...',
+            visual: VISUALS.primary,
+            options: ['Merah, Kuning, Biru', 'Merah, Hijau, Biru', 'Oranye, Ungu, Hijau', 'Hitam, Putih, Abu-abu'],
+            answer: 0,
+            explain: 'Dalam teori warna pigmen seni rupa, warna primer adalah merah, kuning, dan biru.'
+          },
+          {
+            q: 'Jika warna biru dan kuning dicampur secara seimbang, warna sekunder yang terbentuk adalah...',
+            visual: VISUALS.mixBlueYellow,
+            options: ['Hijau', 'Ungu', 'Oranye', 'Cokelat'],
+            answer: 0,
+            explain: 'Biru + kuning = hijau, merah + kuning = oranye, dan merah + biru = ungu.'
+          },
+          {
+            q: 'Kelompok merah, jingga, dan kuning yang memberi kesan hangat dan bersemangat disebut...',
+            visual: VISUALS.warmStrip,
+            options: ['Warna panas', 'Warna dingin', 'Warna netral', 'Warna akromatik'],
+            answer: 0,
+            explain: 'Warna panas mengingatkan pada api dan matahari. Warna dingin adalah biru, hijau, dan ungu.'
+          },
+          {
+            q: 'Dua warna yang berhadapan langsung di lingkaran warna (misal merah dan hijau) disebut warna...',
+            visual: VISUALS.complementary,
+            options: ['Komplementer', 'Analogus', 'Monokromatik', 'Netral'],
+            answer: 0,
+            explain: 'Warna komplementer menciptakan kontras kuat karena posisinya saling berseberangan pada roda warna.'
+          }
+        ],
+        unsur: [
+          {
+            q: 'Unsur seni rupa paling dasar yang mengawali terbentuknya garis, bidang, dan bentuk adalah...',
+            visual: VISUALS.dotToForm,
+            options: ['Titik', 'Tekstur', 'Ruang', 'Irama'],
+            answer: 0,
+            explain: 'Titik adalah unsur terkecil seni rupa; deretan titik membentuk garis dan hubungan garis membentuk bidang.'
+          },
+          {
+            q: 'Garis yang mematah tajam seperti gambar di atas memberi kesan tegang/dinamis dan disebut garis...',
+            visual: VISUALS.zigzag,
+            options: ['Zig-zag', 'Lengkung', 'Horizontal', 'Spiral'],
+            answer: 0,
+            explain: 'Garis zig-zag memiliki sudut patah tajam yang memunculkan kesan energik, kaku, atau tegang.'
+          },
+          {
+            q: 'Sifat permukaan benda yang dapat diraba atau dilihat (halus, kasar, licin) disebut unsur...',
+            visual: VISUALS.texture,
+            options: ['Tekstur', 'Gelap-terang', 'Proporsi', 'Kesatuan'],
+            answer: 0,
+            explain: 'Tekstur dibagi menjadi tekstur nyata (terasa saat diraba) dan tekstur semu (hanya terlihat seperti bertekstur).'
+          },
+          {
+            q: 'Perbedaan sisi terang dan bayangan pada gambar bola di atas menunjukkan unsur...',
+            visual: VISUALS.shading,
+            options: ['Gelap-terang', 'Garis kontur', 'Ritme', 'Bidang datar'],
+            answer: 0,
+            explain: 'Unsur gelap-terang (value) membuat gambar 2D tampak memiliki volume dan kesan ruang tiga dimensi.'
+          }
+        ],
+        teknik: [
+          {
+            q: 'Teknik menggambar dengan garis sejajar atau bersilangan untuk menciptakan bayangan disebut...',
+            visual: VISUALS.arsir,
+            options: ['Arsir', 'Pointilis', 'Kolase', 'Aquarel'],
+            answer: 0,
+            explain: 'Teknik arsir merapatkan garis pada sisi gelap dan merenggangkannya pada sisi terang.'
+          },
+          {
+            q: 'Teknik melukis dengan menyusun titik-titik kecil warna hingga membentuk suatu objek disebut...',
+            visual: VISUALS.pointilis,
+            options: ['Pointilis', 'Plakat', 'Dussel', 'Cetak tinggi'],
+            answer: 0,
+            explain: 'Pada teknik pointilis, susunan titik warna akan tampak menyatu secara visual ketika dilihat dari kejauhan.'
+          },
+          {
+            q: 'Patung, gerabah, dan relief termasuk karya seni rupa 3 dimensi karena memiliki...',
+            visual: VISUALS.cube3d,
+            options: ['Panjang, lebar, dan tinggi (volume)', 'Hanya panjang dan lebar saja', 'Hanya bidang kertas datar', 'Selalu berwarna hitam putih'],
+            answer: 0,
+            explain: 'Karya 3D memiliki ruang atau volume sehingga bisa dinikmati dari berbagai arah pandang.'
+          },
+          {
+            q: 'Perbedaan utama teknik melukis aquarel dibandingkan teknik plakat adalah...',
+            visual: VISUALS.aquarel,
+            options: ['Aquarel memakai sapuan tipis dan transparan', 'Aquarel selalu menggunakan pahat', 'Plakat tidak memakai kuas sama sekali', 'Aquarel hanya boleh satu warna'],
+            answer: 0,
+            explain: 'Aquarel menggunakan banyak air sehingga tembus pandang, sedangkan plakat memakai cat kental yang menutup rata.'
+          }
+        ],
+        nusantara: [
+          {
+            q: 'Susunan unsur kiri dan kanan yang identik seperti cermin menciptakan prinsip keseimbangan...',
+            visual: VISUALS.symmetry,
+            options: ['Simetris', 'Asimetris', 'Acak', 'Diagonal'],
+            answer: 0,
+            explain: 'Keseimbangan simetris memberi kesan formal, teratur, dan stabil karena kedua sisinya serupa.'
+          },
+          {
+            q: 'Alat tradisional untuk menorehkan malam (lilin panas) cair saat membuat batik tulis disebut...',
+            visual: VISUALS.canting,
+            options: ['Canting', 'Palet', 'Pahat', 'Pisau palet'],
+            answer: 0,
+            explain: 'Canting terbuat dari bambu dan tembaga kecil untuk menahan area kain dari resapan pewarna batik.'
+          },
+          {
+            q: 'Pengulangan unsur garis, bentuk, atau motif secara teratur seperti gambar di atas disebut...',
+            visual: VISUALS.rhythm,
+            options: ['Irama (ritme)', 'Perspektif', 'Anatomi', 'Sketsa'],
+            answer: 0,
+            explain: 'Irama atau ritme membangun kesan gerak visual yang selaras melalui pola berulang.'
+          },
+          {
+            q: 'Karya seni yang mengutamakan fungsi pakai sekaligus keindahan (guci, tenun, kursi ukir) disebut...',
+            visual: VISUALS.vase,
+            options: ['Seni rupa terapan', 'Seni rupa murni', 'Seni pertunjukan', 'Seni suara'],
+            answer: 0,
+            explain: 'Seni rupa terapan (applied art) dipakai sehari-hari, sedangkan seni rupa murni fokus pada ekspresi keindahan.'
+          }
+        ]
+      };
+
+      // ============================================================
+      // 3. WORLD MAP DEFINITION (1280 x 960 sunlit gallery garden)
+      // ============================================================
+      const WORLD_W = 1280;
+      const WORLD_H = 960;
+
+      const GUARDIANS = [
+        {
+          id: 'warna',
+          zone: 'Lembah Warna',
+          npcName: 'Master Pelangi',
+          icon: '🎨',
+          color: '#e11d48',
+          accent: '#fda4af',
+          x: 270,
+          y: 635,
+          shirt: '#fb7185',
+          trim: '#fef08a',
+          hat: '#f43f5e',
+          hair: '#ff8fab',
+          hairHi: '#ffe5ec',
+          eye: '#be123c',
+          skin: '#ffe8d6',
+          style: 'buns',
+          prop: 'palette'
+        },
+        {
+          id: 'unsur',
+          zone: 'Taman Unsur',
+          npcName: 'Arsitek Sketsa',
+          icon: '📐',
+          color: '#0284c7',
+          accent: '#7dd3fc',
+          x: 270,
+          y: 265,
+          shirt: '#38bdf8',
+          trim: '#e0f2fe',
+          hat: '#1e3a8a',
+          hair: '#312e81',
+          hairHi: '#818cf8',
+          eye: '#0369a1',
+          skin: '#ffead9',
+          style: 'spiky',
+          prop: 'pencil'
+        },
+        {
+          id: 'teknik',
+          zone: 'Sanggar Teknik',
+          npcName: 'Empu Kuas',
+          icon: '🖌️',
+          color: '#d97706',
+          accent: '#fde68a',
+          x: 1010,
+          y: 265,
+          shirt: '#f59e0b',
+          trim: '#fffbeb',
+          hat: '#92400e',
+          hair: '#7c4328',
+          hairHi: '#d4a373',
+          eye: '#b45309',
+          skin: '#ffe3c8',
+          style: 'ponytail',
+          prop: 'brush'
+        },
+        {
+          id: 'nusantara',
+          zone: 'Pendopo Nusantara',
+          npcName: 'Kurator Agung',
+          icon: '🏛️',
+          color: '#0d9488',
+          accent: '#99f6e4',
+          x: 1010,
+          y: 635,
+          shirt: '#14b8a6',
+          trim: '#fde68a',
+          hat: '#78350f',
+          hair: '#1f2937',
+          hairHi: '#5eead4',
+          eye: '#0f766e',
+          skin: '#f9d6b8',
+          style: 'udeng',
+          prop: 'scroll'
+        }
+      ];
+
+      const PLAZA = { x: 640, y: 455, r: 96 };
+
+      // Solid rounded obstacle boxes (keep paths wide and snag-free!)
+      const OBSTACLES = [
+        // Two decorative water ponds flanking the central axis (north & south)
+        { type: 'pond', x: 545, y: 120, w: 190, h: 110, r: 42 },
+        { type: 'pond', x: 545, y: 745, w: 190, h: 105, r: 40 },
+        // Small scenic rock / sculpture plinths safely away from paths
+        { type: 'easel', x: 185, y: 590, w: 36, h: 36, color: '#e11d48' },
+        { type: 'easel', x: 345, y: 720, w: 36, h: 36, color: '#f59e0b' },
+        { type: 'statue', x: 175, y: 225, w: 40, h: 40, color: '#0284c7' },
+        { type: 'easel', x: 1085, y: 215, w: 36, h: 36, color: '#eab308' },
+        { type: 'pot', x: 1090, y: 690, w: 34, h: 34, color: '#c2410c' },
+        // Central grand pedestal (walk right up to it!)
+        { type: 'pedestal', x: 608, y: 420, w: 64, h: 64 }
+      ];
+
+      // Lush border trees (visual + soft boundary)
+      const TREES = [
+        // Top row
+        [80, 75, 42], [190, 62, 46], [330, 70, 44], [460, 68, 42],
+        [820, 68, 42], [950, 70, 44], [1090, 62, 46], [1200, 75, 42],
+        // Bottom row
+        [80, 885, 44], [200, 900, 46], [350, 892, 42], [475, 895, 40],
+        [805, 895, 40], [930, 892, 42], [1080, 900, 46], [1200, 885, 44],
+        // Left side
+        [62, 195, 42], [58, 345, 44], [58, 465, 42], [58, 595, 44], [62, 745, 42],
+        // Right side
+        [1218, 195, 42], [1222, 345, 44], [1222, 465, 42], [1222, 595, 44], [1218, 745, 42],
+        // Accent courtyard garden trees (plenty of clearance!)
+        [455, 315, 28], [825, 315, 28], [455, 595, 28], [825, 595, 28],
+        [165, 448, 32], [1115, 448, 32]
+      ];
+
+      // Collectible Kuas Pigmen locations
+      const BRUSH_SPAWNS = [
+        { x: 425, y: 635, color: '#e11d48' },
+        { x: 165, y: 745, color: '#f59e0b' },
+        { x: 425, y: 265, color: '#0284c7' },
+        { x: 855, y: 265, color: '#eab308' },
+        { x: 1110, y: 365, color: '#10b981' },
+        { x: 855, y: 635, color: '#8b5cf6' }
+      ];
+
+      // Decorative wildflower clusters (purely visual)
+      const FLOWERS = [];
+      for (let i = 0; i < 42; i++) {
+        const fx = 110 + ((i * 217) % 1060);
+        const fy = 120 + ((i * 151) % 720);
+        // Keep away from center plaza
+        if (Math.hypot(fx - PLAZA.x, fy - PLAZA.y) < 135) continue;
+        const colors = ['#fb7185', '#fbbf24', '#f8fafc', '#38bdf8', '#c084fc'];
+        FLOWERS.push({ x: fx, y: fy, c: colors[i % colors.length], s: 3 + (i % 3) });
+      }
+
+      // Drifting anime sakura petals & sunlight motes
+      const PETALS = Array.from({ length: 28 }, (_, i) => ({
+        x: (i * 173) % WORLD_W,
+        y: (i * 97) % WORLD_H,
+        vx: 14 + (i % 5) * 4,
+        vy: 16 + (i % 4) * 5,
+        rot: i * 0.7,
+        size: 3.8 + (i % 3) * 1.1,
+        color: i % 5 === 0 ? '#fef9c3' : (i % 2 === 0 ? '#fbcfe8' : '#fda4af')
+      }));
+
+      // ============================================================
+      // 4. GAME STATE
+      // ============================================================
+      const STORAGE_KEY = 'jajang_seni_rupa_v1';
+      let savedBest = 0;
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        savedBest = Number(parsed.best) || 0;
+        AudioFX.muted = Boolean(parsed.muted);
+      } catch (_) {}
+
+      const state = {
+        screen: 'title', // title | play | quiz | pause | end
+        mode: 'santai',  // santai | cepat
+        hearts: 4,
+        maxHearts: 4,
+        score: 0,
+        brushes: 0,
+        totalCorrect: 0,
+        totalAnswered: 0,
+        completed: {},   // { warna: true, ... }
+        collectibles: [],
+        missedNotes: [], // { zone, q, answerText, explain }
+        player: { x: 640, y: 625, vx: 0, vy: 0, dir: 'up', walkPhase: 0, r: 16 },
+        cam: { x: 640, y: 540 },
+        moveTarget: null,       // { x, y, autoInteract: guardianOrPlaza }
+        stuckTimer: 0,
+        particles: [],
+        confetti: [],
+        nearby: null,           // { type: 'guardian'|'plaza', obj }
+        keys: {},
+        dpad: { up: false, down: false, left: false, right: false },
+        showDpad: false,
+        quiz: null,             // active quiz state
+        time: 0
+      };
+
+      // ============================================================
+      // 5. DOM REFERENCES
+      // ============================================================
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+      const el = (id) => document.getElementById(id);
+
+      const hud = el('hud');
+      const objectiveBar = el('objective-bar');
+      const objectiveText = el('objective-text');
+      const objectiveDot = el('objective-dot');
+      const toastWrap = el('toast');
+      const toastInner = el('toast-inner');
+      const interactWrap = el('interact-wrap');
+      const interactIcon = el('interact-icon');
+      const interactLabel = el('interact-label');
+      const touchDpad = el('touch-dpad');
+      const desktopHint = el('desktop-hint');
+
+      const titleScreen = el('title-screen');
+      const quizScreen = el('quiz-screen');
+      const quizCard = el('quiz-card');
+      const pauseScreen = el('pause-screen');
+      const endScreen = el('end-screen');
+
+      // Detect touch device / narrow screen for smart D-pad default
+      const isTouchCapable = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+      state.showDpad = isTouchCapable || window.innerWidth < 768;
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            best: savedBest,
+            muted: AudioFX.muted
+          }));
+        } catch (_) {}
+      }
+
+      // ============================================================
+      // 6. HELPERS: SHUFFLE, TOAST, PARTICLES, HUD SYNC
+      // ============================================================
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      let toastTimer = null;
+      function showToast(msg, duration = 2200) {
+        toastInner.textContent = msg;
+        toastWrap.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastWrap.classList.add('hidden');
+        }, duration);
+      }
+
+      function spawnParticles(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 45 + Math.random() * 110;
+          state.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 20,
+            life: 0.55 + Math.random() * 0.35,
+            maxLife: 0.9,
+            size: 3 + Math.random() * 4,
+            color
+          });
+        }
+      }
+
+      function completedCount() {
+        return Object.keys(state.completed).length;
+      }
+
+      function syncHUD() {
+        el('hud-hearts').textContent =
+          '❤️'.repeat(Math.max(0, state.hearts)) +
+          '🤍'.repeat(Math.max(0, state.maxHearts - state.hearts));
+        el('hud-crystals').textContent = `${completedCount()}/4`;
+        el('hud-brushes').textContent = String(state.brushes);
+        el('hud-score').textContent = String(state.score);
+        el('mute-icon').textContent = AudioFX.muted ? '🔇' : '🔊';
+        el('title-best').textContent = `${savedBest} poin`;
+        el('dpad-toggle-label').textContent = state.showDpad ? 'D-Pad: On' : 'D-Pad: Off';
+
+        if (state.screen === 'play') {
+          hud.classList.remove('hidden');
+          objectiveBar.classList.remove('hidden');
+          touchDpad.classList.toggle('hidden', !state.showDpad);
+          desktopHint.classList.toggle('hidden', state.showDpad);
+        } else {
+          hud.classList.add('hidden');
+          objectiveBar.classList.add('hidden');
+          interactWrap.classList.add('hidden');
+          touchDpad.classList.add('hidden');
+          desktopHint.classList.add('hidden');
+        }
+
+        const done = completedCount();
+        if (done < 4) {
+          const next = GUARDIANS.find((g) => !state.completed[g.id]);
+          objectiveText.textContent = `Temui ${next.npcName} di ${next.zone} (${done}/4 kristal)`;
+          objectiveDot.style.background = next.color;
+        } else {
+          objectiveText.textContent = 'Semua kristal terkumpul! Kunjungi Kanvas Agung di tengah!';
+          objectiveDot.style.background = '#eab308';
+        }
+      }
+
+      // ============================================================
+      // 7. GAME LIFECYCLE
+      // ============================================================
+      function resetGame() {
+        state.maxHearts = state.mode === 'santai' ? 4 : 3;
+        state.hearts = state.maxHearts;
+        state.score = 0;
+        state.brushes = 0;
+        state.totalCorrect = 0;
+        state.totalAnswered = 0;
+        state.completed = {};
+        state.missedNotes = [];
+        state.collectibles = BRUSH_SPAWNS.map((b, idx) => ({ ...b, id: idx, taken: false }));
+        state.player = { x: 640, y: 618, vx: 0, vy: 0, dir: 'up', walkPhase: 0, r: 16 };
+        state.cam = { x: 640, y: 530 };
+        state.moveTarget = null;
+        state.particles = [];
+        state.confetti = [];
+        state.nearby = null;
+        state.quiz = null;
+        state.screen = 'play';
+        titleScreen.classList.add('hidden');
+        quizScreen.classList.add('hidden');
+        pauseScreen.classList.add('hidden');
+        endScreen.classList.add('hidden');
+        syncHUD();
+        showToast('Ikuti panah emas menuju Penjaga Seni Rupa! ✨', 2800);
+      }
+
+      function finishGame(won) {
+        stopQuizTimer();
+        state.screen = 'end';
+        quizScreen.classList.add('hidden');
+        pauseScreen.classList.add('hidden');
+        if (state.score > savedBest) {
+          savedBest = state.score;
+          saveData();
+        }
+        if (won) {
+          AudioFX.victory();
+          el('end-emoji').textContent = '🏆';
+          el('end-title').textContent = 'Pameran Agung Terbuka!';
+          let rank = 'Seniman Muda';
+          if (state.score >= 520) rank = 'Maestro Seni Rupa!';
+          else if (state.score >= 380) rank = 'Pelukis Andal!';
+          el('end-subtitle').textContent = `Selamat, kamu berhasil meraih gelar ${rank}`;
+          // Launch confetti particles
+          state.confetti = Array.from({ length: 70 }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: -20 - Math.random() * 240,
+            vx: (Math.random() - 0.5) * 90,
+            vy: 80 + Math.random() * 140,
+            rot: Math.random() * Math.PI,
+            vr: (Math.random() - 0.5) * 6,
+            size: 6 + Math.random() * 5,
+            c: ['#e11d48', '#f59e0b', '#10b981', '#0284c7', '#8b5cf6', '#facc15'][Math.floor(Math.random() * 6)]
+          }));
+        } else {
+          el('end-emoji').textContent = '🎨';
+          el('end-title').textContent = 'Istirahat Sejenak, Seniman!';
+          el('end-subtitle').textContent = 'Nyawamu habis. Yuk coba lagi dan pelajari catatan materi di bawah!';
+        }
+
+        el('end-score').textContent = String(state.score);
+        el('end-accuracy').textContent = `${state.totalCorrect}/${Math.max(12, state.totalAnswered)}`;
+        el('end-best').textContent = String(savedBest);
+
+        const reviewBtn = el('btn-end-review');
+        const reviewSec = el('review-section');
+        const reviewList = el('review-list');
+        reviewSec.classList.add('hidden');
+        reviewList.innerHTML = '';
+
+        if (state.missedNotes.length > 0) {
+          reviewBtn.classList.remove('hidden');
+          reviewBtn.textContent = `Catatan (${state.missedNotes.length})`;
+          state.missedNotes.forEach((n) => {
+            const card = document.createElement('div');
+            card.className = 'rounded-xl p-3 border border-[var(--border)] bg-[var(--background)] text-xs space-y-1';
+            card.innerHTML = `
+              <div class="font-bold text-[var(--foreground)]">${n.zone}</div>
+              <div class="text-[var(--muted-foreground)]">${n.q}</div>
+              <div class="font-semibold" style="color: #16a34a;">Jawaban: ${n.answerText}</div>
+              <div class="text-[var(--foreground)] opacity-85">${n.explain}</div>
+            `;
+            reviewList.appendChild(card);
+          });
+        } else {
+          reviewBtn.classList.add('hidden');
+        }
+
+        endScreen.classList.remove('hidden');
+        syncHUD();
+      }
+
+      // ============================================================
+      // 8. QUIZ ENGINE
+      // ============================================================
+      let quizTimerId = null;
+
+      function stopQuizTimer() {
+        if (quizTimerId) {
+          clearInterval(quizTimerId);
+          quizTimerId = null;
+        }
+      }
+
+      function openGuardianQuiz(guardian) {
+        if (state.completed[guardian.id]) {
+          showToast(`${guardian.npcName}: Kristal ${guardian.zone} sudah kamu raih! ⭐`);
+          return;
+        }
+        AudioFX.click();
+        state.moveTarget = null;
+        state.keys = {};
+        state.dpad = { up: false, down: false, left: false, right: false };
+
+        // Pick 3 shuffled questions from this zone's bank, and shuffle options too
+        const selected = shuffle(QUESTION_BANK[guardian.id]).slice(0, 3).map((item) => {
+          const tagged = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+          const shuffledOpts = shuffle(tagged);
+          return {
+            ...item,
+            shuffledOpts,
+            correctIdx: shuffledOpts.findIndex((o) => o.isCorrect)
+          };
+        });
+
+        state.quiz = {
+          guardian,
+          questions: selected,
+          index: 0,
+          answered: false,
+          correctInZone: 0,
+          hintUsed: false,
+          timeLeft: 20
+        };
+        state.screen = 'quiz';
+        quizScreen.classList.remove('hidden');
+        renderQuestion();
+        syncHUD();
+      }
+
+      function makeChibiBadgeSVG(g) {
+        const extra = g.style === 'buns'
+          ? `<circle cx="9" cy="11" r="5" fill="${g.hair}" stroke="#301c16" stroke-width="1.6"/><circle cx="31" cy="11" r="5" fill="${g.hair}" stroke="#301c16" stroke-width="1.6"/>`
+          : g.style === 'spiky'
+          ? `<path d="M12 12 L15 5 L20 10 L25 5 L28 12 Z" fill="${g.hair}" stroke="#301c16" stroke-width="1.5" stroke-linejoin="round"/>`
+          : g.style === 'udeng'
+          ? `<path d="M10 15 Q20 7 30 15 L29 18 Q20 12 11 18 Z" fill="#b45309" stroke="#301c16" stroke-width="1.5"/><circle cx="20" cy="12" r="2" fill="#fde047"/>`
+          : `<path d="M27 11 Q34 14 33 23 Q28 21 27 16 Z" fill="${g.hair}" stroke="#301c16" stroke-width="1.4"/>`;
+        const glasses = g.style === 'spiky'
+          ? `<circle cx="15" cy="21.5" r="3.8" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><circle cx="25" cy="21.5" r="3.8" fill="none" stroke="#1e3a8a" stroke-width="1.2"/><line x1="18.8" y1="21.5" x2="21.2" y2="21.5" stroke="#1e3a8a" stroke-width="1.2"/>`
+          : '';
+        return `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          ${extra}
+          <ellipse cx="20" cy="22" rx="12.5" ry="12" fill="${g.hair}" stroke="#301c16" stroke-width="1.8"/>
+          <path d="M12 37 C12 30 28 30 28 37 Z" fill="${g.shirt}" stroke="#301c16" stroke-width="1.7"/>
+          <ellipse cx="20" cy="22" rx="10.2" ry="9.4" fill="${g.skin}" stroke="#301c16" stroke-width="1.7"/>
+          <ellipse cx="13" cy="24.5" rx="2.3" ry="1.2" fill="#fb7185" opacity="0.55"/>
+          <ellipse cx="27" cy="24.5" rx="2.3" ry="1.2" fill="#fb7185" opacity="0.55"/>
+          <ellipse cx="15.3" cy="21.6" rx="2.5" ry="3.1" fill="#301c16"/>
+          <ellipse cx="15.3" cy="22.1" rx="1.8" ry="2.2" fill="${g.eye}"/>
+          <circle cx="14.5" cy="20.4" r="1.1" fill="#fff"/>
+          <ellipse cx="24.7" cy="21.6" rx="2.5" ry="3.1" fill="#301c16"/>
+          <ellipse cx="24.7" cy="22.1" rx="1.8" ry="2.2" fill="${g.eye}"/>
+          <circle cx="23.9" cy="20.4" r="1.1" fill="#fff"/>
+          ${glasses}
+          <path d="M18 25.6 Q20 27.6 22 25.6" fill="none" stroke="#301c16" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M9.5 20 C9.5 11.5 16 10 20 10 C24 10 30.5 11.5 30.5 20 C27.5 16 25 16 23 18.5 C21 15 19 15 17 18.5 C15 16 12.5 16 9.5 20 Z" fill="${g.hair}" stroke="#301c16" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M14 14 Q20 11.5 26 14" fill="none" stroke="${g.hairHi}" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+        </svg>`;
+      }
+
+      function renderQuestion() {
+        stopQuizTimer();
+        const qz = state.quiz;
+        const item = qz.questions[qz.index];
+        qz.answered = false;
+        qz.hintUsed = false;
+        qz.timeLeft = 20;
+
+        el('quiz-npc-badge').innerHTML = makeChibiBadgeSVG(qz.guardian);
+        el('quiz-npc-badge').style.background = `linear-gradient(155deg, #fffbeb 0%, ${qz.guardian.accent} 100%)`;
+        el('quiz-npc-badge').style.border = `1.5px solid ${qz.guardian.color}`;
+        el('quiz-zone-title').textContent = qz.guardian.zone;
+        el('quiz-progress-label').textContent = `Soal ${qz.index + 1} dari ${qz.questions.length} • ${qz.guardian.npcName}`;
+
+        const visBox = el('quiz-visual');
+        if (item.visual) {
+          visBox.innerHTML = item.visual;
+          visBox.classList.remove('hidden');
+        } else {
+          visBox.classList.add('hidden');
+        }
+
+        el('quiz-question').textContent = item.q;
+        const optWrap = el('quiz-options');
+        optWrap.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        item.shuffledOpts.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option rounded-xl px-3.5 py-2.5 flex items-center gap-3 text-sm font-medium';
+          btn.dataset.idx = String(i);
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 border border-[var(--border)] bg-[var(--card)]">${letters[i]}</span>
+            <span class="flex-1 leading-snug">${opt.text}</span>
+          `;
+          btn.addEventListener('click', () => handleAnswer(i));
+          optWrap.appendChild(btn);
+        });
+
+        el('quiz-feedback').classList.add('hidden');
+        el('btn-next-q').classList.add('hidden');
+        updateHintButton();
+
+        // Timer handling in Tantangan mode
+        const timerEl = el('quiz-timer');
+        const trackEl = el('quiz-timer-track');
+        const barEl = el('quiz-timer-bar');
+        if (state.mode === 'cepat') {
+          timerEl.classList.remove('hidden');
+          trackEl.classList.remove('hidden');
+          timerEl.textContent = `${qz.timeLeft}s`;
+          barEl.style.width = '100%';
+          barEl.style.background = '#10b981';
+          quizTimerId = setInterval(() => {
+            if (state.screen !== 'quiz' || qz.answered) {
+              stopQuizTimer();
+              return;
+            }
+            qz.timeLeft -= 1;
+            timerEl.textContent = `${Math.max(0, qz.timeLeft)}s`;
+            const pct = Math.max(0, (qz.timeLeft / 20) * 100);
+            barEl.style.width = `${pct}%`;
+            if (qz.timeLeft <= 6) barEl.style.background = '#dc2626';
+            else if (qz.timeLeft <= 12) barEl.style.background = '#f59e0b';
+            if (qz.timeLeft <= 0) {
+              stopQuizTimer();
+              handleAnswer(-1); // timeout
+            }
+          }, 1000);
+        } else {
+          timerEl.classList.add('hidden');
+          trackEl.classList.add('hidden');
+        }
+      }
+
+      function updateHintButton() {
+        const btn = el('btn-hint');
+        const lbl = el('hint-label');
+        const qz = state.quiz;
+        lbl.textContent = `Petunjuk (${state.brushes})`;
+        btn.disabled = !qz || qz.answered || qz.hintUsed || state.brushes <= 0;
+      }
+
+      function useHint() {
+        const qz = state.quiz;
+        if (!qz || qz.answered || qz.hintUsed || state.brushes <= 0) return;
+        const item = qz.questions[qz.index];
+        const wrongIndices = [0, 1, 2, 3].filter((i) => i !== item.correctIdx);
+        const toHide = shuffle(wrongIndices).slice(0, 2);
+        const btns = el('quiz-options').querySelectorAll('button');
+        toHide.forEach((i) => {
+          if (btns[i]) {
+            btns[i].disabled = true;
+            btns[i].classList.add('is-eliminated');
+          }
+        });
+        state.brushes -= 1;
+        qz.hintUsed = true;
+        AudioFX.pickup();
+        updateHintButton();
+        syncHUD();
+      }
+
+      function handleAnswer(chosenIdx) {
+        const qz = state.quiz;
+        if (!qz || qz.answered) return;
+        stopQuizTimer();
+        qz.answered = true;
+        state.totalAnswered += 1;
+
+        const item = qz.questions[qz.index];
+        const isCorrect = chosenIdx === item.correctIdx;
+        const btns = el('quiz-options').querySelectorAll('button');
+
+        btns.forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === item.correctIdx) btn.classList.add('is-correct');
+          else if (i === chosenIdx) btn.classList.add('is-wrong');
+        });
+
+        const fb = el('quiz-feedback');
+        const fbTitle = el('quiz-feedback-title');
+        const fbBody = el('quiz-feedback-body');
+        fb.classList.remove('hidden');
+
+        if (isCorrect) {
+          AudioFX.correct();
+          state.totalCorrect += 1;
+          qz.correctInZone += 1;
+          const speedBonus = state.mode === 'cepat' ? Math.max(0, qz.timeLeft * 2) : 0;
+          const pts = 40 + speedBonus;
+          state.score += pts;
+          fb.style.borderColor = '#16a34a';
+          fb.style.background = 'rgba(22, 163, 74, 0.12)';
+          fbTitle.style.color = '#16a34a';
+          fbTitle.textContent = speedBonus > 0 ? `Benar! +${pts} poin (+bonus cepat)` : `Benar! +${pts} poin`;
+          fbBody.textContent = item.explain;
+        } else {
+          AudioFX.wrong();
+          state.hearts -= 1;
+          quizCard.classList.remove('animate-shake');
+          void quizCard.offsetWidth;
+          quizCard.classList.add('animate-shake');
+          fb.style.borderColor = '#dc2626';
+          fb.style.background = 'rgba(220, 38, 38, 0.11)';
+          fbTitle.style.color = '#dc2626';
+          fbTitle.textContent = chosenIdx === -1 ? 'Waktu habis!' : 'Kurang tepat!';
+          fbBody.textContent = item.explain;
+          state.missedNotes.push({
+            zone: qz.guardian.zone,
+            q: item.q,
+            answerText: item.shuffledOpts[item.correctIdx].text,
+            explain: item.explain
+          });
+        }
+
+        updateHintButton();
+        const nextBtn = el('btn-next-q');
+        nextBtn.classList.remove('hidden');
+        if (state.hearts <= 0) {
+          nextBtn.textContent = 'Lihat Hasil';
+        } else if (qz.index < qz.questions.length - 1) {
+          nextBtn.textContent = 'Soal Berikutnya →';
+        } else {
+          nextBtn.textContent = 'Raih Kristal Seni 💎';
+        }
+        syncHUD();
+      }
+
+      function advanceQuiz() {
+        const qz = state.quiz;
+        if (!qz) return;
+        if (state.hearts <= 0) {
+          finishGame(false);
+          return;
+        }
+        if (qz.index < qz.questions.length - 1) {
+          qz.index += 1;
+          renderQuestion();
+        } else {
+          // Guardian zone completed!
+          state.completed[qz.guardian.id] = true;
+          state.score += 50;
+          if (state.hearts < state.maxHearts && qz.correctInZone >= 2) {
+            state.hearts += 1;
+          }
+          spawnParticles(qz.guardian.x, qz.guardian.y - 12, qz.guardian.color, 20);
+          spawnParticles(PLAZA.x, PLAZA.y - 12, qz.guardian.color, 12);
+          AudioFX.zoneClear();
+          state.quiz = null;
+          state.screen = 'play';
+          quizScreen.classList.add('hidden');
+          syncHUD();
+          if (completedCount() === 4) {
+            showToast('4 Kristal lengkap! Jalan ke Kanvas Agung di tengah! 🏆', 3400);
+          } else {
+            showToast(`Kristal ${qz.guardian.zone} diraih! +50 poin 💎`, 2600);
+          }
+        }
+      }
+
+      // ============================================================
+      // 9. COLLISION & MOVEMENT
+      // ============================================================
+      function hitsObstacle(x, y, r) {
+        if (x - r < 105 || x + r > WORLD_W - 105 || y - r < 105 || y + r > WORLD_H - 105) {
+          return true;
+        }
+        for (const o of OBSTACLES) {
+          const cx = Math.max(o.x, Math.min(x, o.x + o.w));
+          const cy = Math.max(o.y, Math.min(y, o.y + o.h));
+          if (Math.hypot(x - cx, y - cy) < r) return true;
+        }
+        // Accent inner trees
+        for (let i = 26; i < TREES.length; i++) {
+          const [tx, ty, tr] = TREES[i];
+          if (Math.hypot(x - tx, y - (ty + 8)) < r + tr * 0.42) return true;
+        }
+        return false;
+      }
+
+      function updateGame(dt) {
+        state.time += dt;
+
+        // Update floating particles even in end screen
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i];
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 180 * dt;
+          if (p.life <= 0) state.particles.splice(i, 1);
+        }
+
+        for (let i = state.confetti.length - 1; i >= 0; i--) {
+          const c = state.confetti[i];
+          c.x += c.vx * dt + Math.sin(state.time * 4 + i) * 18 * dt;
+          c.y += c.vy * dt;
+          c.rot += c.vr * dt;
+          if (c.y > window.innerHeight + 30) {
+            c.y = -20;
+            c.x = Math.random() * window.innerWidth;
+          }
+        }
+
+        for (let i = 0; i < PETALS.length; i++) {
+          const pt = PETALS[i];
+          pt.x += (pt.vx + Math.sin(state.time * 1.4 + i) * 10) * dt;
+          pt.y += pt.vy * dt;
+          pt.rot += dt * 1.3;
+          if (pt.x > WORLD_W + 20) pt.x = -20;
+          if (pt.y > WORLD_H + 20) pt.y = -20;
+        }
+
+        if (state.screen === 'title') {
+          // Gentle scenic pan around the courtyard
+          state.cam.x = PLAZA.x + Math.sin(state.time * 0.28) * 110;
+          state.cam.y = PLAZA.y + Math.cos(state.time * 0.22) * 55;
+          return;
+        }
+
+        if (state.screen !== 'play') return;
+
+        // Determine movement input vector
+        let ix = 0;
+        let iy = 0;
+        if (state.keys.ArrowLeft || state.keys.KeyA || state.dpad.left) ix -= 1;
+        if (state.keys.ArrowRight || state.keys.KeyD || state.dpad.right) ix += 1;
+        if (state.keys.ArrowUp || state.keys.KeyW || state.dpad.up) iy -= 1;
+        if (state.keys.ArrowDown || state.keys.KeyS || state.dpad.down) iy += 1;
+
+        if (ix !== 0 || iy !== 0) {
+          state.moveTarget = null;
+          state.stuckTimer = 0;
+        } else if (state.moveTarget) {
+          const dx = state.moveTarget.x - state.player.x;
+          const dy = state.moveTarget.y - state.player.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 16 || (state.moveTarget.autoInteract && dist < 58)) {
+            const target = state.moveTarget.autoInteract;
+            state.moveTarget = null;
+            if (target) {
+              if (target.type === 'guardian') openGuardianQuiz(target.obj);
+              else if (target.type === 'plaza' && completedCount() === 4) finishGame(true);
+            }
+          } else {
+            ix = dx / dist;
+            iy = dy / dist;
+          }
+        }
+
+        const speed = 195;
+        const mag = Math.hypot(ix, iy);
+        if (mag > 0.01) {
+          ix /= mag;
+          iy /= mag;
+          const prevX = state.player.x;
+          const prevY = state.player.y;
+          const nx = state.player.x + ix * speed * dt;
+          const ny = state.player.y + iy * speed * dt;
+
+          if (!hitsObstacle(nx, state.player.y, state.player.r)) state.player.x = nx;
+          if (!hitsObstacle(state.player.x, ny, state.player.r)) state.player.y = ny;
+
+          const moved = Math.hypot(state.player.x - prevX, state.player.y - prevY);
+          if (state.moveTarget && moved < 0.3) {
+            state.stuckTimer += dt;
+            if (state.stuckTimer > 0.35) {
+              state.moveTarget = null;
+              state.stuckTimer = 0;
+            }
+          } else {
+            state.stuckTimer = 0;
+          }
+
+          if (Math.abs(ix) > Math.abs(iy)) state.player.dir = ix > 0 ? 'right' : 'left';
+          else state.player.dir = iy > 0 ? 'down' : 'up';
+          state.player.walkPhase += dt * 11;
+        }
+
+        // Collect Kuas Pigmen
+        for (const b of state.collectibles) {
+          if (b.taken) continue;
+          if (Math.hypot(state.player.x - b.x, state.player.y - b.y) < 30) {
+            b.taken = true;
+            state.brushes += 1;
+            state.score += 25;
+            AudioFX.pickup();
+            spawnParticles(b.x, b.y, b.color, 14);
+            showToast('Dapat Kuas Petunjuk! +25 poin 🖌️', 1800);
+            syncHUD();
+          }
+        }
+
+        // Check nearby interactable (Guardian or unlocked Grand Canvas)
+        let nearest = null;
+        let bestDist = 78;
+        for (const g of GUARDIANS) {
+          const d = Math.hypot(state.player.x - g.x, state.player.y - g.y);
+          if (d < bestDist) {
+            bestDist = d;
+            nearest = { type: 'guardian', obj: g };
+          }
+        }
+        const pd = Math.hypot(state.player.x - PLAZA.x, state.player.y - PLAZA.y);
+        if (!nearest && pd < 88 && completedCount() === 4) {
+          nearest = { type: 'plaza', obj: PLAZA };
+        }
+        state.nearby = nearest;
+
+        if (nearest) {
+          interactWrap.classList.remove('hidden');
+          if (nearest.type === 'guardian') {
+            const done = state.completed[nearest.obj.id];
+            interactIcon.textContent = done ? '⭐' : nearest.obj.icon;
+            interactLabel.textContent = done
+              ? `${nearest.obj.zone} (Selesai)`
+              : `Kuis ${nearest.obj.zone}`;
+          } else {
+            interactIcon.textContent = '🏆';
+            interactLabel.textContent = 'Buka Pameran Agung!';
+          }
+        } else {
+          interactWrap.classList.add('hidden');
+        }
+
+        // Smooth camera tracking
+        state.cam.x += (state.player.x - state.cam.x) * Math.min(1, dt * 6);
+        state.cam.y += (state.player.y - state.cam.y) * Math.min(1, dt * 6);
+      }
+
+      // ============================================================
+      // 10. CANVAS RENDERING (Illustrated Sunlit Indonesian Art Park)
+      // ============================================================
+      let viewW = 1;
+      let viewH = 1;
+      let zoom = 1;
+      let camLeft = 0;
+      let camTop = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        viewW = window.innerWidth;
+        viewH = window.innerHeight;
+        canvas.width = Math.round(viewW * dpr);
+        canvas.height = Math.round(viewH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // Responsive camera zoom: comfortable framing on both 360px phone & 1440px laptop
+        zoom = viewW < 640 ? 0.9 : viewW < 1024 ? 1.0 : 1.08;
+      }
+
+      function drawRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      const INK = '#301c16';
+
+      function drawChibiEye(x, y, irisColor, rx, ry, blink) {
+        if (blink) {
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 2.1;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(x, y + 1, rx, Math.PI * 0.12, Math.PI * 0.88);
+          ctx.stroke();
+          return;
+        }
+        // Dark lash outline & base
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Lower vivid iris glow
+        ctx.fillStyle = irisColor;
+        ctx.beginPath();
+        ctx.ellipse(x, y + ry * 0.22, rx * 0.78, ry * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Upper deep pupil
+        ctx.fillStyle = '#1e1624';
+        ctx.beginPath();
+        ctx.ellipse(x, y - ry * 0.08, rx * 0.56, ry * 0.45, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Thick cute top eyelash
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(x, y + 0.5, rx * 1.02, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+        // Crisp twin anime catchlights
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(x - rx * 0.32, y - ry * 0.34, rx * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x + rx * 0.34, y + ry * 0.32, rx * 0.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawWorld() {
+        const halfW = viewW / (2 * zoom);
+        const halfH = viewH / (2 * zoom);
+        camLeft = Math.max(0, Math.min(WORLD_W - halfW * 2, state.cam.x - halfW));
+        camTop = Math.max(0, Math.min(WORLD_H - halfH * 2, state.cam.y - halfH));
+        if (halfW * 2 >= WORLD_W) camLeft = (WORLD_W - halfW * 2) / 2;
+        if (halfH * 2 >= WORLD_H) camTop = (WORLD_H - halfH * 2) / 2;
+
+        // Warm pastel meadow base
+        ctx.fillStyle = '#73be6d';
+        ctx.fillRect(0, 0, viewW, viewH);
+
+        ctx.save();
+        ctx.scale(zoom, zoom);
+        ctx.translate(-camLeft, -camTop);
+
+        // Soft Ghibli-style sunlit grass lawn
+        ctx.fillStyle = '#89cd78';
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+        // Gentle sunlit meadow bands
+        ctx.fillStyle = 'rgba(255, 251, 214, 0.14)';
+        for (let y = 0; y < WORLD_H; y += 92) {
+          ctx.fillRect(0, y, WORLD_W, 46);
+        }
+
+        // Tiny anime grass tufts scattered playfully
+        ctx.strokeStyle = '#53994b';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 36; i++) {
+          const gx = 95 + ((i * 251) % 1090);
+          const gy = 115 + ((i * 187) % 740);
+          ctx.beginPath();
+          ctx.moveTo(gx, gy); ctx.lineTo(gx - 4, gy - 7);
+          ctx.moveTo(gx, gy); ctx.lineTo(gx + 3, gy - 8);
+          ctx.stroke();
+        }
+
+        // Cobblestone / parchment paths with warm ink borders
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const pathSegs = [
+          [270, 635, 640, 455], [270, 265, 640, 455],
+          [1010, 265, 640, 455], [1010, 635, 640, 455],
+          [270, 265, 270, 635], [1010, 265, 1010, 635],
+          [640, 455, 640, 665]
+        ];
+        const drawPathLine = (x1, y1, x2, y2, width, col) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        };
+
+        pathSegs.forEach(([a, b, c, d]) => drawPathLine(a, b, c, d, 92, '#7d6245'));
+        pathSegs.forEach(([a, b, c, d]) => drawPathLine(a, b, c, d, 86, '#dcc39e'));
+        pathSegs.forEach(([a, b, c, d]) => drawPathLine(a, b, c, d, 72, '#fff5de'));
+
+        // Cute pastel circular floor rugs under each Guardian zone
+        GUARDIANS.forEach((g) => {
+          ctx.save();
+          ctx.fillStyle = '#fff9f0';
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, 74, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = g.accent;
+          ctx.globalAlpha = 0.62;
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, 68, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 0.95;
+          ctx.strokeStyle = g.color;
+          ctx.lineWidth = 3.5;
+          ctx.setLineDash([10, 7]);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Central Courtyard Plaza (Pameran Agung)
+        ctx.fillStyle = '#7d6245';
+        ctx.beginPath();
+        ctx.arc(PLAZA.x, PLAZA.y, PLAZA.r + 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#e5cba4';
+        ctx.beginPath();
+        ctx.arc(PLAZA.x, PLAZA.y, PLAZA.r + 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff8e8';
+        ctx.beginPath();
+        ctx.arc(PLAZA.x, PLAZA.y, PLAZA.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([10, 6]);
+        ctx.beginPath();
+        ctx.arc(PLAZA.x, PLAZA.y, PLAZA.r - 18, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 4 Star-Gem Crystal sockets around the central pedestal
+        const socketOffsets = [[-48, 36], [-48, -36], [48, -36], [48, 36]];
+        GUARDIANS.forEach((g, idx) => {
+          const sx = PLAZA.x + socketOffsets[idx][0];
+          const sy = PLAZA.y + socketOffsets[idx][1];
+          const lit = Boolean(state.completed[g.id]);
+          ctx.fillStyle = lit ? g.color : '#e2d7c3';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          if (lit) {
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.beginPath();
+            ctx.arc(sx - 3.5, sy - 4, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        // Cute anime wildflowers (5-petal blossoms)
+        FLOWERS.forEach((f) => {
+          ctx.fillStyle = f.c;
+          for (let p = 0; p < 5; p++) {
+            const ang = (Math.PI * 2 * p) / 5;
+            ctx.beginPath();
+            ctx.arc(f.x + Math.cos(ang) * f.s * 0.72, f.y + Math.sin(ang) * f.s * 0.72, f.s * 0.56, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.s * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Cel-shaded Ponds & Chibi Props
+        OBSTACLES.forEach((o) => {
+          if (o.type === 'pond') {
+            drawRoundedRect(o.x - 8, o.y - 8, o.w + 16, o.h + 16, o.r + 5);
+            ctx.fillStyle = '#6f5339';
+            ctx.fill();
+            drawRoundedRect(o.x - 5, o.y - 5, o.w + 10, o.h + 10, o.r + 3);
+            ctx.fillStyle = '#e7cfa8';
+            ctx.fill();
+            drawRoundedRect(o.x, o.y, o.w, o.h, o.r);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fill();
+            // Deeper inner cel-shade water band
+            drawRoundedRect(o.x + 12, o.y + 14, o.w - 24, o.h - 24, Math.max(12, o.r - 12));
+            ctx.fillStyle = '#0ea5e9';
+            ctx.fill();
+            // Sparkling anime water shine curves
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            const rip = Math.sin(state.time * 1.9 + o.y) * 5;
+            ctx.beginPath();
+            ctx.arc(o.x + 62 + rip, o.y + 42, 18, Math.PI * 1.1, Math.PI * 1.65);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(o.x + 95 - rip * 0.6, o.y + 70, 12, Math.PI * 0.15, Math.PI * 0.75);
+            ctx.stroke();
+            // Cute pink lotus on outlined lily pad
+            ctx.fillStyle = '#4ade80';
+            ctx.strokeStyle = '#166534';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(o.x + 138, o.y + 60, 14, 0.3, Math.PI * 1.9);
+            ctx.lineTo(o.x + 138, o.y + 60);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#f9a8d4';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.6;
+            for (let k = 0; k < 5; k++) {
+              const a = (Math.PI * 2 * k) / 5;
+              ctx.beginPath();
+              ctx.arc(o.x + 138 + Math.cos(a) * 5, o.y + 56 + Math.sin(a) * 3.5, 4.2, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(o.x + 138, o.y + 56, 3, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (o.type === 'easel') {
+            ctx.fillStyle = 'rgba(48,28,22,0.16)';
+            ctx.beginPath();
+            ctx.ellipse(o.x + 18, o.y + 34, 19, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 6.5;
+            ctx.beginPath();
+            ctx.moveTo(o.x + 8, o.y + 33); ctx.lineTo(o.x + 18, o.y + 3);
+            ctx.moveTo(o.x + 28, o.y + 33); ctx.lineTo(o.x + 18, o.y + 3);
+            ctx.stroke();
+            ctx.strokeStyle = '#a16207';
+            ctx.lineWidth = 3.2;
+            ctx.stroke();
+            ctx.fillStyle = '#fffdf7';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.4;
+            drawRoundedRect(o.x + 2, o.y + 5, 32, 24, 5);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = o.color;
+            ctx.beginPath();
+            ctx.arc(o.x + 18, o.y + 16, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(o.x + 22, o.y + 13, 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (o.type === 'statue') {
+            ctx.fillStyle = 'rgba(48,28,22,0.18)';
+            ctx.beginPath();
+            ctx.ellipse(o.x + 20, o.y + 38, 21, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#e7e5e4';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.4;
+            drawRoundedRect(o.x + 4, o.y + 17, 32, 21, 6);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#f5f5f4';
+            ctx.beginPath();
+            ctx.arc(o.x + 20, o.y + 11, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#93c5fd';
+            ctx.beginPath();
+            ctx.arc(o.x + 16, o.y + 8, 3, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (o.type === 'pot') {
+            ctx.fillStyle = 'rgba(48,28,22,0.18)';
+            ctx.beginPath();
+            ctx.ellipse(o.x + 17, o.y + 32, 16, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = o.color;
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.3;
+            ctx.beginPath();
+            ctx.arc(o.x + 17, o.y + 18, 13.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#fde68a';
+            ctx.fillRect(o.x + 7, o.y + 16, 20, 4);
+            // Cute leaf sprout
+            ctx.fillStyle = '#4ade80';
+            ctx.beginPath();
+            ctx.ellipse(o.x + 13, o.y + 3, 5, 3, -0.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.ellipse(o.x + 21, o.y + 3, 5, 3, 0.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          } else if (o.type === 'pedestal') {
+            const allDone = completedCount() === 4;
+            if (allDone) {
+              const pulse = 42 + Math.sin(state.time * 5) * 9;
+              ctx.fillStyle = 'rgba(253, 224, 71, 0.42)';
+              ctx.beginPath();
+              ctx.arc(o.x + 32, o.y + 28, pulse, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.fillStyle = 'rgba(48,28,22,0.22)';
+            ctx.beginPath();
+            ctx.ellipse(o.x + 32, o.y + 59, 32, 13, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#e7cfa8';
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 2.6;
+            drawRoundedRect(o.x + 5, o.y + 24, 54, 34, 10);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = allDone ? '#fde047' : '#fffbeb';
+            ctx.strokeStyle = allDone ? '#b45309' : '#92400e';
+            ctx.lineWidth = 3;
+            drawRoundedRect(o.x + 10, o.y - 4, 44, 34, 8);
+            ctx.fill();
+            ctx.stroke();
+            ctx.font = 'bold 21px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(allDone ? '🏆' : '🖼️', o.x + 32, o.y + 14);
+          }
+        });
+
+        // Move target ripple ring (for tap-to-move feedback)
+        if (state.moveTarget) {
+          const r = 10 + ((state.time * 28) % 14);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(state.moveTarget.x, state.moveTarget.y, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Collectible Kuas Pigmen with anime sparkle halo
+        state.collectibles.forEach((b) => {
+          if (b.taken) return;
+          const bob = Math.sin(state.time * 3.8 + b.id) * 4.5;
+          ctx.fillStyle = 'rgba(48,28,22,0.16)';
+          ctx.beginPath();
+          ctx.ellipse(b.x, b.y + 13, 12, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y + bob, 15.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = '20px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🖌️', b.x, b.y + bob + 1);
+          // Sparkling diamond glint
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(b.x + 11, b.y + bob - 11, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Subtle directional compass arrow around player toward next unsolved goal
+        if (state.screen === 'play') {
+          const targetObj = GUARDIANS.find((g) => !state.completed[g.id]) || PLAZA;
+          const dx = targetObj.x - state.player.x;
+          const dy = targetObj.y - state.player.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 95) {
+            const ang = Math.atan2(dy, dx);
+            const ax = state.player.x + Math.cos(ang) * 42;
+            const ay = state.player.y + Math.sin(ang) * 42;
+            ctx.save();
+            ctx.translate(ax, ay);
+            ctx.rotate(ang);
+            ctx.fillStyle = targetObj.color || '#facc15';
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(10, 0);
+            ctx.lineTo(-6, -7);
+            ctx.lineTo(-3, 0);
+            ctx.lineTo(-6, 7);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Depth-sort Guardians + Player by Y
+        const actors = [
+          ...GUARDIANS.map((g) => ({ kind: 'guardian', y: g.y, data: g })),
+          { kind: 'player', y: state.player.y, data: state.player }
+        ].sort((a, b) => a.y - b.y);
+
+        actors.forEach((a) => {
+          if (a.kind === 'guardian') drawGuardian(a.data);
+          else drawPlayer(a.data);
+        });
+
+        // Cel-shaded anime green & sakura trees with gentle wind sway
+        TREES.forEach(([tx, ty, tr], idx) => drawTree(tx, ty, tr, idx));
+
+        // Cute rounded anime Zone Sign Labels
+        GUARDIANS.forEach((g) => {
+          const done = Boolean(state.completed[g.id]);
+          const label = done ? `★ ${g.zone}` : g.zone;
+          ctx.font = 'bold 12px sans-serif';
+          const tw = ctx.measureText(label).width + 20;
+          ctx.fillStyle = done ? '#16a34a' : '#fffdf7';
+          ctx.strokeStyle = done ? '#14532d' : INK;
+          ctx.lineWidth = 2.4;
+          drawRoundedRect(g.x - tw / 2, g.y + 24, tw, 23, 11.5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = done ? '#ffffff' : '#301c16';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, g.x, g.y + 35.5);
+        });
+
+        // Drifting anime sakura petals & sunlight motes
+        PETALS.forEach((pt) => {
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(pt.rot);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, pt.size, pt.size * 0.56, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Particles
+        state.particles.forEach((p) => {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+
+        ctx.restore();
+
+        // Compact Minimap (top-right corner below HUD during play)
+        if (state.screen === 'play') {
+          drawMinimap();
+        }
+
+        // Victory confetti in screen space
+        if (state.screen === 'end' && state.confetti.length > 0) {
+          state.confetti.forEach((c) => {
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.rot);
+            ctx.fillStyle = c.c;
+            ctx.fillRect(-c.size / 2, -c.size / 3, c.size, c.size * 0.65);
+            ctx.restore();
+          });
+        }
+      }
+
+      function drawTree(x, y, r, idx = 0) {
+        const isSakura = idx % 5 === 1 || idx === 26 || idx === 29;
+        const sway = Math.sin(state.time * 1.4 + idx) * 2.2;
+        const shade = isSakura ? '#f472b6' : '#2f855a';
+        const mid = isSakura ? '#f9a8d4' : '#48bb78';
+        const hi = isSakura ? '#fce7f3' : '#9ae6b4';
+
+        // Soft ground shadow
+        ctx.fillStyle = 'rgba(30, 58, 30, 0.2)';
+        ctx.beginPath();
+        ctx.ellipse(x + 4, y + r * 0.72, r * 0.88, r * 0.36, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outlined trunk
+        ctx.fillStyle = '#8b5a3c';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.4;
+        drawRoundedRect(x - 7, y + 6, 14, r * 0.66, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Fluffy cloud-like anime canopy puffs
+        const cx = x + sway;
+        ctx.fillStyle = shade;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(cx, y, r * 0.82, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = mid;
+        ctx.beginPath();
+        ctx.arc(cx - r * 0.22, y - r * 0.14, r * 0.56, 0, Math.PI * 2);
+        ctx.arc(cx + r * 0.22, y - r * 0.1, r * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sunlit anime rim puff
+        ctx.fillStyle = hi;
+        ctx.beginPath();
+        ctx.arc(cx - r * 0.24, y - r * 0.34, r * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawGuardian(g) {
+        const done = Boolean(state.completed[g.id]);
+        const bob = Math.sin(state.time * 2.8 + g.x) * 2.2;
+        const blink = Math.sin(state.time * 0.9 + g.x * 0.1) > 0.97;
+        const gx = g.x;
+        const gy = g.y + bob;
+
+        // Soft ground shadow
+        ctx.fillStyle = 'rgba(48,28,22,0.22)';
+        ctx.beginPath();
+        ctx.ellipse(g.x, g.y + 19, 18, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tiny chibi shoes
+        ctx.fillStyle = '#5c362c';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.ellipse(gx - 6, g.y + 15, 5, 3.6, 0, 0, Math.PI * 2);
+        ctx.ellipse(gx + 6, g.y + 15, 5, 3.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Back hair / buns / ponytail behind head
+        ctx.fillStyle = g.hair;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.3;
+        if (g.style === 'buns') {
+          ctx.beginPath();
+          ctx.arc(gx - 17, gy - 29, 7.5, 0, Math.PI * 2);
+          ctx.arc(gx + 17, gy - 29, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (g.style === 'ponytail') {
+          ctx.beginPath();
+          ctx.ellipse(gx + 17, gy - 14, 7, 11, -0.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.ellipse(gx, gy - 17, 19, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Compact chibi body & tunic
+        ctx.fillStyle = g.shirt;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.moveTo(gx - 12, gy + 13);
+        ctx.quadraticCurveTo(gx - 11, gy - 2, gx, gy - 2);
+        ctx.quadraticCurveTo(gx + 11, gy - 2, gx + 12, gy + 13);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Cute collar / batik sash accent
+        ctx.fillStyle = g.trim;
+        drawRoundedRect(gx - 9, gy - 2, 18, 5, 2.5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Chibi hand prop
+        if (g.prop === 'palette') {
+          ctx.fillStyle = '#fef3c7';
+          ctx.beginPath();
+          ctx.ellipse(gx + 16, gy + 6, 7.5, 5.5, -0.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(gx + 14, gy + 5, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(gx + 18, gy + 4, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.arc(gx + 17, gy + 8, 1.8, 0, Math.PI * 2); ctx.fill();
+        } else if (g.prop === 'pencil') {
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 5.5;
+          ctx.beginPath(); ctx.moveTo(gx + 15, gy + 11); ctx.lineTo(gx + 22, gy - 11); ctx.stroke();
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 2.8;
+          ctx.stroke();
+        } else if (g.prop === 'brush') {
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(gx + 15, gy + 12); ctx.lineTo(gx + 21, gy - 12); ctx.stroke();
+          ctx.strokeStyle = '#92400e';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = '#1f2937';
+          ctx.beginPath(); ctx.arc(gx + 21.5, gy - 14, 3.8, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = '#fde68a';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 1.8;
+          drawRoundedRect(gx + 11, gy + 2, 11, 7, 3);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Oversized round chibi face
+        ctx.fillStyle = g.skin;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.ellipse(gx, gy - 16, 16.5, 14.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Rosy anime cheeks
+        ctx.fillStyle = 'rgba(251, 113, 133, 0.5)';
+        ctx.beginPath();
+        ctx.ellipse(gx - 10.5, gy - 11.5, 3.8, 2.1, 0, 0, Math.PI * 2);
+        ctx.ellipse(gx + 10.5, gy - 11.5, 3.8, 2.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Big expressive anime eyes
+        drawChibiEye(gx - 6.8, gy - 16, g.eye, 3.9, 4.7, blink);
+        drawChibiEye(gx + 6.8, gy - 16, g.eye, 3.9, 4.7, blink);
+
+        // Glasses for Arsitek Sketsa
+        if (g.style === 'spiky') {
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(gx - 6.8, gy - 16, 5.2, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(gx + 6.8, gy - 16, 5.2, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(gx - 1.6, gy - 16); ctx.lineTo(gx + 1.6, gy - 16); ctx.stroke();
+        }
+
+        // Happy chibi mouth
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.arc(gx, gy - 10.5, 2.8, 0.15, Math.PI - 0.15);
+        ctx.stroke();
+
+        // Layered anime bangs
+        ctx.fillStyle = g.hair;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(gx - 17, gy - 18);
+        ctx.bezierCurveTo(gx - 18, gy - 35, gx + 18, gy - 35, gx + 17, gy - 18);
+        ctx.lineTo(gx + 10, gy - 23);
+        ctx.lineTo(gx + 5, gy - 17);
+        ctx.lineTo(gx, gy - 24);
+        ctx.lineTo(gx - 5, gy - 17);
+        ctx.lineTo(gx - 10, gy - 23);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Hair halo highlight
+        ctx.strokeStyle = g.hairHi;
+        ctx.lineWidth = 2.1;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(gx, gy - 21, 9.5, Math.PI * 1.2, Math.PI * 1.8);
+        ctx.stroke();
+
+        // Extra chibi hairstyle silhouette (spiky / udeng batik headband)
+        if (g.style === 'spiky') {
+          ctx.fillStyle = g.hair;
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(gx - 10, gy - 29); ctx.lineTo(gx - 6, gy - 38); ctx.lineTo(gx, gy - 31);
+          ctx.lineTo(gx + 6, gy - 39); ctx.lineTo(gx + 10, gy - 29);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (g.style === 'udeng') {
+          ctx.fillStyle = '#b45309';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(gx - 15, gy - 26);
+          ctx.quadraticCurveTo(gx, gy - 39, gx + 15, gy - 26);
+          ctx.quadraticCurveTo(gx, gy - 30, gx - 15, gy - 26);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(gx, gy - 31, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Bouncy anime speech bubble above Guardian
+        const badgeY = g.y - 61 + Math.sin(state.time * 4 + g.y) * 3.5;
+        ctx.fillStyle = done ? '#22c55e' : '#fef08a';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(g.x, badgeY, 13.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Speech bubble tail
+        ctx.beginPath();
+        ctx.moveTo(g.x - 4, badgeY + 12);
+        ctx.lineTo(g.x, badgeY + 19);
+        ctx.lineTo(g.x + 5, badgeY + 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = done ? '#fff' : INK;
+        ctx.fillText(done ? '★' : '?', g.x, badgeY + 1);
+      }
+
+      function drawPlayer(p) {
+        const isMoving = Boolean(
+          state.moveTarget || state.keys.ArrowUp || state.keys.ArrowDown ||
+          state.keys.ArrowLeft || state.keys.ArrowRight ||
+          state.keys.KeyW || state.keys.KeyA || state.keys.KeyS || state.keys.KeyD ||
+          state.dpad.up || state.dpad.down || state.dpad.left || state.dpad.right
+        );
+        const bob = isMoving ? Math.abs(Math.sin(p.walkPhase)) * -4 : Math.sin(state.time * 3) * 1.4;
+        const swing = isMoving ? Math.sin(p.walkPhase) * 4 : 0;
+        const blink = Math.sin(state.time * 1.1) > 0.965;
+        const px = p.x;
+        const py = p.y + bob;
+
+        // Soft ground shadow
+        ctx.fillStyle = 'rgba(48,28,22,0.22)';
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y + 18, 16, 6.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fluttering chibi yellow scarf tail
+        const scarfDir = p.dir === 'right' ? -1 : 1;
+        const wave = Math.sin(state.time * 7) * 3;
+        ctx.fillStyle = '#f59e0b';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.moveTo(px + scarfDir * 4, py - 2);
+        ctx.quadraticCurveTo(px + scarfDir * 19, py + 2 + wave, px + scarfDir * 16, py + 11 + wave);
+        ctx.lineTo(px + scarfDir * 9, py + 9 + wave * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Cute stubby chibi boots
+        ctx.fillStyle = '#5c362c';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.ellipse(px - 6, p.y + 13 + swing * 0.45, 5, 3.8, 0, 0, Math.PI * 2);
+        ctx.ellipse(px + 6, p.y + 13 - swing * 0.45, 5, 3.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Back chestnut anime hair
+        ctx.fillStyle = '#4a2c24';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.ellipse(px, py - 17, 19.5, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Compact blue painter overalls
+        ctx.fillStyle = '#3b82f6';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.moveTo(px - 12, py + 12);
+        ctx.quadraticCurveTo(px - 11, py - 3, px, py - 3);
+        ctx.quadraticCurveTo(px + 11, py - 3, px + 12, py + 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Golden buttons & cozy neck scarf
+        ctx.fillStyle = '#fbbf24';
+        drawRoundedRect(px - 10, py - 4, 20, 5.5, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Oversized chibi paintbrush held cheerfully
+        const side = p.dir === 'left' ? -1 : 1;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px + side * 12, py + 10);
+        ctx.lineTo(px + side * 21, py - 10);
+        ctx.stroke();
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = '#f43f5e';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(px + side * 21.5, py - 12.5, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (p.dir !== 'up') {
+          // Round chibi face
+          ctx.fillStyle = '#ffe6cf';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 2.3;
+          ctx.beginPath();
+          ctx.ellipse(px, py - 16, 16.5, 14.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          const look = p.dir === 'left' ? -2.8 : p.dir === 'right' ? 2.8 : 0;
+
+          // Rosy anime cheeks
+          ctx.fillStyle = 'rgba(251, 113, 133, 0.55)';
+          ctx.beginPath();
+          ctx.ellipse(px - 10 + look * 0.5, py - 11.5, 4, 2.2, 0, 0, Math.PI * 2);
+          ctx.ellipse(px + 10 + look * 0.5, py - 11.5, 4, 2.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Big sparkling blue anime eyes
+          drawChibiEye(px - 6.8 + look * 0.6, py - 16, '#38bdf8', 4, 4.9, blink);
+          drawChibiEye(px + 6.8 + look * 0.6, py - 16, '#38bdf8', 4, 4.9, blink);
+
+          // Tiny happy smile
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(px + look * 0.4, py - 10.5, 2.8, 0.15, Math.PI - 0.15);
+          ctx.stroke();
+
+          // Fluffy anime bangs
+          ctx.fillStyle = '#5c362c';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(px - 17, py - 18);
+          ctx.bezierCurveTo(px - 18, py - 35, px + 18, py - 35, px + 17, py - 18);
+          ctx.lineTo(px + 9, py - 23);
+          ctx.lineTo(px + 4, py - 17);
+          ctx.lineTo(px, py - 24);
+          ctx.lineTo(px - 5, py - 17);
+          ctx.lineTo(px - 10, py - 23);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          // Back of fluffy anime hair when walking up
+          ctx.fillStyle = '#5c362c';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 2.3;
+          ctx.beginPath();
+          ctx.ellipse(px, py - 17, 17, 15, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Cute tilted red artist beret
+        ctx.fillStyle = '#f43f5e';
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.4;
+        ctx.save();
+        ctx.translate(px + (p.dir === 'left' ? -2 : 2), py - 30);
+        ctx.rotate(p.dir === 'left' ? 0.16 : -0.16);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 17, 7.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Glossy beret highlight
+        ctx.fillStyle = 'rgba(255, 228, 230, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(-5, -2.5, 6.5, 2.2, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+        // Beret stem
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(0, -7); ctx.lineTo(1, -11);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawMinimap() {
+        const mw = viewW < 640 ? 84 : 112;
+        const mh = Math.round((mw * WORLD_H) / WORLD_W);
+        const mx = viewW - mw - 12;
+        const my = viewW < 640 ? 96 : 62;
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 251, 240, 0.88)';
+        ctx.strokeStyle = 'rgba(120, 90, 50, 0.55)';
+        ctx.lineWidth = 1.5;
+        drawRoundedRect(mx, my, mw, mh, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        const sx = mw / WORLD_W;
+        const sy = mh / WORLD_H;
+
+        // Center plaza dot
+        ctx.fillStyle = completedCount() === 4 ? '#facc15' : '#cbd5e1';
+        ctx.beginPath();
+        ctx.arc(mx + PLAZA.x * sx, my + PLAZA.y * sy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Guardian dots
+        GUARDIANS.forEach((g) => {
+          ctx.fillStyle = state.completed[g.id] ? '#16a34a' : g.color;
+          ctx.beginPath();
+          ctx.arc(mx + g.x * sx, my + g.y * sy, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Player dot
+        ctx.fillStyle = '#1d4ed8';
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(mx + state.player.x * sx, my + state.player.y * sy, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // ============================================================
+      // 11. INPUT HANDLERS (Keyboard + Mouse/Touch Tap + D-Pad)
+      // ============================================================
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+          if (state.screen === 'play') e.preventDefault();
+        }
+        state.keys[e.code] = true;
+
+        if (state.screen === 'play') {
+          if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE') {
+            triggerNearby();
+          } else if (e.code === 'Escape') {
+            openPause();
+          } else if (e.code === 'KeyM') {
+            toggleMute();
+          }
+        } else if (state.screen === 'quiz' && state.quiz) {
+          if (!state.quiz.answered) {
+            const idx = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(e.code);
+            if (idx >= 0) {
+              const btn = el('quiz-options').querySelectorAll('button')[idx];
+              if (btn && !btn.disabled) handleAnswer(idx);
+            }
+          } else if (e.code === 'Enter' || e.code === 'Space') {
+            e.preventDefault();
+            advanceQuiz();
+          }
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        state.keys[e.code] = false;
+      });
+
+      // Tap / click canvas to move directly (or walk straight to a Guardian!)
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state.screen !== 'play') return;
+        AudioFX.unlock();
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        const wx = sx / zoom + camLeft;
+        const wy = sy / zoom + camTop;
+
+        // Did user tap a Guardian?
+        for (const g of GUARDIANS) {
+          if (Math.hypot(wx - g.x, wy - g.y) < 52) {
+            if (Math.hypot(state.player.x - g.x, state.player.y - g.y) < 82) {
+              openGuardianQuiz(g);
+            } else {
+              state.moveTarget = { x: g.x, y: g.y, autoInteract: { type: 'guardian', obj: g } };
+            }
+            return;
+          }
+        }
+        // Did user tap the unlocked Grand Canvas?
+        if (completedCount() === 4 && Math.hypot(wx - PLAZA.x, wy - PLAZA.y) < 64) {
+          if (Math.hypot(state.player.x - PLAZA.x, state.player.y - PLAZA.y) < 92) {
+            finishGame(true);
+          } else {
+            state.moveTarget = { x: PLAZA.x, y: PLAZA.y + 42, autoInteract: { type: 'plaza', obj: PLAZA } };
+          }
+          return;
+        }
+        state.moveTarget = { x: wx, y: wy, autoInteract: null };
+      });
+
+      // D-Pad pointer handling (supports sliding smoothly between directions)
+      document.querySelectorAll('.dpad-btn').forEach((btn) => {
+        const dir = btn.dataset.dir;
+        const on = (e) => {
+          e.preventDefault();
+          AudioFX.unlock();
+          state.dpad[dir] = true;
+          btn.classList.add('active');
+        };
+        const off = (e) => {
+          e.preventDefault();
+          state.dpad[dir] = false;
+          btn.classList.remove('active');
+        };
+        btn.addEventListener('pointerdown', on);
+        btn.addEventListener('pointerup', off);
+        btn.addEventListener('pointerleave', off);
+        btn.addEventListener('pointercancel', off);
+      });
+
+      function triggerNearby() {
+        if (!state.nearby) return;
+        if (state.nearby.type === 'guardian') openGuardianQuiz(state.nearby.obj);
+        else if (state.nearby.type === 'plaza' && completedCount() === 4) finishGame(true);
+      }
+
+      function toggleMute() {
+        AudioFX.muted = !AudioFX.muted;
+        saveData();
+        syncHUD();
+      }
+
+      function openPause() {
+        stopQuizTimer();
+        state.screen = 'pause';
+        el('pause-crystals').textContent = `${completedCount()}/4`;
+        el('pause-score').textContent = String(state.score);
+        pauseScreen.classList.remove('hidden');
+        syncHUD();
+      }
+
+      // UI Button Bindings
+      el('mode-santai').addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.click();
+        state.mode = 'santai';
+        el('mode-santai').style.borderColor = 'var(--primary)';
+        el('mode-santai').style.background = 'color-mix(in srgb, var(--primary) 10%, var(--background))';
+        el('mode-cepat').style.borderColor = 'var(--border)';
+        el('mode-cepat').style.background = 'var(--background)';
+      });
+
+      el('mode-cepat').addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.click();
+        state.mode = 'cepat';
+        el('mode-cepat').style.borderColor = 'var(--primary)';
+        el('mode-cepat').style.background = 'color-mix(in srgb, var(--primary) 10%, var(--background))';
+        el('mode-santai').style.borderColor = 'var(--border)';
+        el('mode-santai').style.background = 'var(--background)';
+      });
+
+      el('btn-start').addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.click();
+        resetGame();
+      });
+
+      el('btn-interact').addEventListener('click', () => {
+        AudioFX.unlock();
+        triggerNearby();
+      });
+
+      el('btn-mute').addEventListener('click', toggleMute);
+
+      el('btn-dpad-toggle').addEventListener('click', () => {
+        state.showDpad = !state.showDpad;
+        syncHUD();
+      });
+
+      el('btn-menu').addEventListener('click', openPause);
+
+      el('btn-resume').addEventListener('click', () => {
+        pauseScreen.classList.add('hidden');
+        state.screen = 'play';
+        syncHUD();
+      });
+
+      el('btn-restart-pause').addEventListener('click', resetGame);
+
+      el('btn-back-title').addEventListener('click', () => {
+        stopQuizTimer();
+        pauseScreen.classList.add('hidden');
+        state.screen = 'title';
+        titleScreen.classList.remove('hidden');
+        syncHUD();
+      });
+
+      el('btn-quiz-close').addEventListener('click', () => {
+        stopQuizTimer();
+        state.quiz = null;
+        quizScreen.classList.add('hidden');
+        state.screen = 'play';
+        syncHUD();
+      });
+
+      el('btn-hint').addEventListener('click', useHint);
+      el('btn-next-q').addEventListener('click', advanceQuiz);
+
+      el('btn-end-review').addEventListener('click', () => {
+        el('review-section').classList.toggle('hidden');
+      });
+
+      el('btn-play-again').addEventListener('click', resetGame);
+
+      // Initial sync
+      syncHUD();
+
+      // ============================================================
+      // 12. MAIN LOOP
+      // ============================================================
+      let lastTs = performance.now();
+      function frame(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        updateGame(dt);
+        drawWorld();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
